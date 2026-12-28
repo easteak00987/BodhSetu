@@ -39,6 +39,6 @@ Lecture captions and study tools for Deaf and hard-of-hearing students in Bangla
 
 ### When you finish a piece of work
 1. Run the check command and show the result.
-2. Update `docs/STATUS.md`: done, not done, measured numbers, known problems.
+2. Update `docs/STATUS.md`: done, not done, measured numbers, known problems. If features, UI or numbers changed, update `README.md` and `docs/architecture.md` too (screenshots only once the front end is finished).
 3. Tell me in simple English what you built, how it works, and what I should test myself. I need to be able to explain this project in an interview.
 4. Say clearly what you did not test.
