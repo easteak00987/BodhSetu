@@ -1,4 +1,4 @@
-# LectureBridge: plan
+# BodhSetu: plan
 
 Current progress lives in `docs/STATUS.md`.
 
@@ -6,7 +6,7 @@ Current progress lives in `docs/STATUS.md`.
 
 ## 1. What we are building
 
-LectureBridge makes spoken lectures usable for Deaf and hard-of-hearing university students, mainly in Bangladesh, where teachers mix Bangla and English.
+BodhSetu makes spoken lectures usable for Deaf and hard-of-hearing university students, mainly in Bangladesh, where teachers mix Bangla and English.
 
 A student opens a lecture and gets readable, synced captions. They can then search it, see it translated, study from notes, and ask questions. Every AI answer links back to the moment the teacher said it.
 

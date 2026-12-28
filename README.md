@@ -1,8 +1,8 @@
-<img src="assets/banner.png" alt="LectureBridge banner: lectures you can read, in Bangla and English. A sound wave turns into three timed lines of Bangla and English captions." width="100%">
+<img src="assets/banner.png" alt="BodhSetu banner: lectures you can read, in Bangla and English. A sound wave turns into three timed lines of Bangla and English captions." width="100%">
 
 <div align="center">
 
-# LectureBridge (লেকচারব্রিজ)
+# BodhSetu (বোধ সেতু)
 
 **Readable, synced captions for university lectures that mix Bangla and English, made for Deaf and hard-of-hearing students**
 
@@ -22,7 +22,7 @@
 
 **The problem.** A student who cannot hear the teacher misses the lecture. Teachers in Bangladesh often mix Bangla and English in one sentence, and speech tools still make many mistakes in Bangla.
 
-**What LectureBridge does.** The student adds a lecture file and gets large, synced captions, with a transcript that follows the video. Later phases add corrections, live classroom captions, translation, notes and questions.
+**What BodhSetu does.** The student adds a lecture file and gets large, synced captions, with a transcript that follows the video. Later phases add corrections, live classroom captions, translation, notes and questions.
 
 **What is different.** It does not hide doubt. The original words are never overwritten, nothing needs hearing to be checked, and every AI answer will link to the moment the teacher said it.
 
@@ -221,9 +221,11 @@ The time does not include waiting for OpenAI. **Demo captions** are made-up text
 
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), [Python](https://www.python.org/downloads/), [uv](https://docs.astral.sh/uv/), [Node.js](https://nodejs.org) and [FFmpeg](https://ffmpeg.org/download.html). These commands are for PowerShell on Windows.
 
-**1. Make your settings file**, then open it and add your OpenAI key.
+**1. Get the code and make your settings file**, then open `.env` and add your OpenAI key.
 
 ```powershell
+git clone https://github.com/easteak00987/BodhSetu.git
+cd BodhSetu
 Copy-Item .env.example .env
 ```
 
@@ -292,7 +294,7 @@ Privacy, and how to report a problem: [SECURITY.md](SECURITY.md)
 
 ## Who is behind it
 
-**Easteak Ahmed**, a computer science student from Bangladesh, designs and builds LectureBridge. How to help: [CONTRIBUTING.md](CONTRIBUTING.md)
+**Easteak Ahmed**, a computer science student from Bangladesh, designs and builds BodhSetu. How to help: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## References and credits
 

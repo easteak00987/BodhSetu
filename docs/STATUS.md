@@ -35,6 +35,7 @@
 - No sign-in and no daily limit yet (Phase 5). The app only answers on this computer
 
 ## Choices made
+- The name is BodhSetu for now (it was LectureBridge) and may change. The local database keeps the name `lecturebridge`, so existing lectures are not lost
 - Colours: `palette.mjs Fresco --mode both` from the `oxfords` skill, in `web/src/app/tokens.css`. The theme follows the system
 - One font, Noto Sans Bengali, for both scripts, so mixed lines sit on one baseline
 - Caption settings are in the browser, not in `users`, until accounts exist

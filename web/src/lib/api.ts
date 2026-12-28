@@ -25,7 +25,7 @@ export type LectureDetail = Lecture & {
   cues: Cue[];
 };
 
-const OFFLINE = "LectureBridge is not answering. Check that it is running, then try again.";
+const OFFLINE = "BodhSetu is not answering. Check that it is running, then try again.";
 
 /** FastAPI sends a sentence for our own errors and a list for input errors. */
 export function errorText(body: string): string {

@@ -1,6 +1,6 @@
 # Security and privacy
 
-LectureBridge runs only on your own computer for now. It has no accounts yet, so do not put it on a public server.
+BodhSetu runs only on your own computer for now. It has no accounts yet, so do not put it on a public server.
 
 ## Where your data goes
 

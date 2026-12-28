@@ -152,7 +152,7 @@ def explain(error: Exception) -> Exception:
     if isinstance(error, openai.BadRequestError):
         return SpeechError(
             f"OpenAI refused the request ({error.code or error.status_code}). Retrying will not "
-            "help: this needs a fix in LectureBridge."
+            "help: this needs a fix in BodhSetu."
         )
     if isinstance(error, openai.APIConnectionError):
         return SpeechError("Could not reach OpenAI. Check the internet connection, then retry.")

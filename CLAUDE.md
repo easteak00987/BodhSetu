@@ -1,4 +1,4 @@
-# LectureBridge
+# BodhSetu
 
 Lecture captions and study tools for Deaf and hard-of-hearing students in Bangladesh. Lectures mix Bangla and English.
 

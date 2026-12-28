@@ -17,7 +17,7 @@ export function LectureView({ id }: { id: string }) {
   const player = useRef<PlayerHandle>(null);
 
   useEffect(() => {
-    if (data) document.title = `${data.title} - LectureBridge`;
+    if (data) document.title = `${data.title} - BodhSetu`;
   }, [data]);
 
   if (!data)

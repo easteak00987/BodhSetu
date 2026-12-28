@@ -11,7 +11,7 @@ from app.lectures import router
 
 live = settings.app_env == "production"
 app = FastAPI(
-    title="LectureBridge",
+    title="BodhSetu",
     docs_url=None if live else "/docs",
     redoc_url=None,
     openapi_url=None if live else "/openapi.json",
