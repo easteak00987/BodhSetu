@@ -1,0 +1,16 @@
+.env
+storage/
+speech_test/clips/
+__pycache__/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+node_modules/
+.next/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+.next-e2e/
+test-results-media/

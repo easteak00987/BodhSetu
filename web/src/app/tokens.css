@@ -1,0 +1,98 @@
+/* Oxfords colour: Fresco (sky blue and sienna; humane, legal, learning)
+   lead #4288C3, support #925B38, pop #D9DAD4
+   light on white: adjusted
+     lead: L 0.61 to 0.64 so near-black text holds on fill, hover and pressed
+     no room for quieter text on support: --on-support-2 equals --on-support, so set secondary text smaller instead.
+     too light for text on this page: lead, pop. Text, links and icons use --lead-ink, --pop-ink.
+     pop on the lead block is 2.3:1, under 3: a pop mark on --lead gets an --on-lead edge, or sits beside the block.
+   dark on near-black: adjusted
+     lead: L 0.61 to 0.64 so near-black text holds on fill, hover and pressed
+     no room for quieter text on support: --on-support-2 equals --on-support, so set secondary text smaller instead.
+     too dark for text on this page: support. Text, links and icons use --support-ink.
+     pop on the lead block is 2.3:1, under 3: a pop mark on --lead gets an --on-lead edge, or sits beside the block.
+   notes:
+     pop is a tint or a grey: a block with dark text, or a mark on a lead or support block, never a mark on the page. The chart series skip it.
+     lead sits near info: info states use --info, never --lead. Keep --lead off controls; pair every state with a word and an icon.
+   regenerate: node scripts/palette.mjs Fresco --mode both */
+
+:root {
+  color-scheme: light;
+  /* neutrals */
+  --page: #FFFFFF; --surface: #FAFAFA; --surface-2: #F3F3F3; --selected: #EBEBEB;
+  --line: #E4E4E4; --line-strong: #909090; --focus: #2A71AB; --overlay: #00000066;
+  --text: #161616; --text-2: #484848; --text-3: #6A6A6A; --text-disabled: #A0A0A0;
+  --shadow-1: 0 1px 2px #0000001A, 0 4px 12px #0000000D;
+  --shadow-2: 0 2px 4px #0000001A, 0 12px 32px #0000001F;
+  /* neutral controls */
+  --action: #161616; --action-hover: #222222; --action-pressed: #070707; --on-action: #FFFFFF;
+  --action-disabled: #E4E4E4; --on-action-disabled: #8D8D8D;
+  --control: #EEEEEE; --control-hover: #E1E1E1; --control-pressed: #D4D4D4;
+  /* palette */
+  --lead: #4D93CF; --lead-hover: #60A6E3; --lead-pressed: #3A81BB;
+  --on-lead: #111111; --on-lead-2: #001225; --lead-line: #3C5B76;
+  --lead-ink: #2A71AB; --lead-tint: #E4F2FF;
+  --support: #925B38; --support-hover: #9F6743; --support-pressed: #794421;
+  --on-support: #FFFFFF; --on-support-2: #FFFFFF; --support-line: #BA9C8A;
+  --support-ink: #925B38; --support-tint: #FFECE1;
+  --pop: #D9DAD4; --pop-hover: #CCCDC7; --pop-pressed: #BFC0BA;
+  --on-pop: #111111; --on-pop-2: #4E4E4C; --pop-line: #9F9F9C;
+  --pop-ink: #6D6D68; --pop-tint: #F0F0EE;
+  /* semantic */
+  --danger: #C31B1F; --danger-hover: #D5322F; --danger-pressed: #A5000F;
+  --on-danger: #FFFFFF; --on-danger-2: #FFF5F3; --danger-line: #C3928C;
+  --danger-ink: #C31B1F; --danger-tint: #FFEBE8;
+  --warning: #F5A91F; --warning-hover: #FFBD58; --warning-pressed: #DB9400;
+  --on-warning: #111111; --on-warning-2: #4C3511; --warning-line: #9A7F5B;
+  --warning-ink: #946300; --warning-tint: #FEEDD7;
+  --success: #007433; --success-hover: #17843F; --success-pressed: #005E28;
+  --on-success: #FFFFFF; --on-success-2: #E8FFEB; --success-line: #80A586;
+  --success-ink: #007433; --success-tint: #E0F7E4;
+  --info: #0065B0; --info-hover: #0074C8; --info-pressed: #00518F;
+  --on-info: #FFFFFF; --on-info-2: #F1F8FF; --info-line: #7F9FC0;
+  --info-ink: #0065B0; --info-tint: #E5F2FF;
+  /* chart */
+  --series-1: #4288C3; --series-2: #925B38; --series-3: #033D66; --series-4: #593217;
+  --series-5: #1C6297; --series-6: #555555; --series-muted: #909090;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    /* neutrals */
+    --page: #0A0A0A; --surface: #141414; --surface-2: #1E1E1E; --selected: #262626;
+    --line: #2E2E2E; --line-strong: #626262; --focus: #5693C8; --overlay: #000000A3;
+    --text: #EBEBEB; --text-2: #B1B1B1; --text-3: #8D8D8D; --text-disabled: #545454;
+    --shadow-1: none;
+    --shadow-2: 0 2px 4px #00000066, 0 16px 40px #00000080;
+    /* neutral controls */
+    --action: #F2F2F2; --action-hover: #E4E4E4; --action-pressed: #D7D7D7; --on-action: #111111;
+    --action-disabled: #2E2E2E; --on-action-disabled: #6D6D6D;
+    --control: #292929; --control-hover: #353535; --control-pressed: #181818;
+    /* palette */
+    --lead: #5693C8; --lead-hover: #68A6DC; --lead-pressed: #4381B5;
+    --on-lead: #111111; --on-lead-2: #001225; --lead-line: #405A73;
+    --lead-ink: #5693C8; --lead-tint: #182837;
+    --support: #8E5D3E; --support-hover: #9B6849; --support-pressed: #764628;
+    --on-support: #FFFFFF; --on-support-2: #FFFFFF; --support-line: #B89D8D;
+    --support-ink: #B58161; --support-tint: #342216;
+    --pop: #D9DAD5; --pop-hover: #CCCDC8; --pop-pressed: #BFC0BB;
+    --on-pop: #111111; --on-pop-2: #4E4E4C; --pop-line: #9F9F9C;
+    --pop-ink: #D9DAD5; --pop-tint: #262725;
+    /* semantic */
+    --danger: #BC2D2A; --danger-hover: #CE3F39; --danger-pressed: #A40B13;
+    --on-danger: #FFFFFF; --on-danger-2: #FFF7F5; --danger-line: #C4938D;
+    --danger-ink: #EC5D53; --danger-tint: #36201D;
+    --warning: #F0AC3F; --warning-hover: #FFBD58; --warning-pressed: #D8951F;
+    --on-warning: #111111; --on-warning-2: #4C3411; --warning-line: #997F5B;
+    --warning-ink: #F0AC3F; --warning-tint: #302412;
+    --success: #157337; --success-hover: #2A8245; --success-pressed: #005E28;
+    --on-success: #FFFFFF; --on-success-2: #E5FFE9; --success-line: #7FA486;
+    --success-ink: #499F5F; --success-tint: #1A2B1D;
+    --info: #0065B0; --info-hover: #0874C6; --info-pressed: #00518F;
+    --on-info: #FFFFFF; --on-info-2: #F1F8FF; --info-line: #7F9FC0;
+    --info-ink: #3591E5; --info-tint: #192837;
+    /* chart */
+    --series-1: #4B88BD; --series-2: #8E5D3E; --series-3: #A5D3FE; --series-4: #CC9777;
+    --series-5: #72AEE3; --series-6: #8C8C8C; --series-muted: #626262;
+  }
+}
