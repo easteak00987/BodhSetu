@@ -16,7 +16,7 @@
 
 </div>
 
-**Phase 1 of 8 is built.** You can add a lecture, get captions, watch, read and export. It has been tested with demo captions only, so we do not know yet how accurate the real ones are.
+**Phase 1 of 8 is built.** You can add a lecture, get captions, watch, read and export. Real captions have been tried only on a 9-second English clip with a computer voice, so we do not know yet how accurate they are on a lecture or in Bangla.
 
 ## In one minute
 

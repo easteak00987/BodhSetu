@@ -1,8 +1,8 @@
 # Status
 
-**Now:** Phase 1 is built and passes its checks with demo captions. It has **not yet made real captions**, because there is no OpenAI key in `.env`.
+**Now:** Phase 1 is built and passes its checks with demo captions. The OpenAI key works: a 9-second computer-voice clip in English got correct captions. **No real lecture and no Bangla speech has been tried yet.**
 
-**Next:** 1) the owner adds the key, 2) try one real clip under 2 minutes, 3) Phase 0 (speech test).
+**Next:** 1) try one real lecture clip under 2 minutes, 2) Phase 0 (speech test).
 
 ## Phase 1: done
 - Upload MP4, MKV, WebM, MP3, M4A, WAV. `ffprobe` checks the content, not the file name. Files browsers cannot play are converted to MP4
@@ -21,9 +21,10 @@
 | Peak memory during that | API 94 MB, worker 107 MB |
 | Accessibility scan (axe), light and dark, 1440 and 360 px wide | 0 problems |
 | Price of `gpt-transcribe` | USD 0.0045 a minute, about 0.27 an hour |
+| First real OpenAI call (2026-12-29): 9.3 s clip, English computer voice, 2 pieces | 3.6 s, 7 s billed, every word correct, `bn` accepted as a language hint, word confidence returned |
 
 ## Not tested
-- A real OpenAI call. Unknown: caption quality, speed, whether `bn` is accepted as a language hint, and whether low confidence means a wrong word
+- Real captions on a lecture or on Bangla speech. Unknown: caption quality, speed on a long file, and whether low confidence means a wrong word
 - Cutting on real classroom sound. Tests use generated tones and noise
 - A real phone, a screen reader used by a person, and browsers other than Brave
 
