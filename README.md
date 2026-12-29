@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="BodhSetu banner: lectures you can read, in Bangla and English. A sound wave turns into three timed lines of Bangla and English captions." width="100%">
+<img src="assets/banner.png" alt="BodhSetu banner: “Lectures you can read.” A sound wave crosses a suspension bridge and becomes Bangla and English words." width="100%">
 
 <div align="center">
 
@@ -6,23 +6,23 @@
 
 **Readable, synced captions for university lectures that mix Bangla and English, made for Deaf and hard-of-hearing students**
 
-![Status: Phase 1 built](https://img.shields.io/badge/status-Phase%201%20built-2A71AB)
-![Languages: Bangla and English](https://img.shields.io/badge/languages-Bangla%20and%20English-161616)
-![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-2A71AB)
-![Web: Next.js](https://img.shields.io/badge/web-Next.js-161616)
+![Status: Phase 2 built](https://img.shields.io/badge/status-Phase%202%20built-0C3B3C)
+![Languages: Bangla and English](https://img.shields.io/badge/languages-Bangla%20and%20English-B57500)
+![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-0C3B3C)
+![Web: Next.js](https://img.shields.io/badge/web-Next.js-B57500)
 ![License: MIT](https://img.shields.io/badge/license-MIT-6B6B6B)
 
-[**Run it**](#run-it-on-your-computer) &nbsp;|&nbsp; [Features](#all-features) &nbsp;|&nbsp; [Architecture](docs/architecture.md) &nbsp;|&nbsp; [Plan](docs/PLAN.md) &nbsp;|&nbsp; [Status](docs/STATUS.md) &nbsp;|&nbsp; [Credits](CREDITS.md)
+[**Run it**](#run-it-on-your-computer) &nbsp;|&nbsp; [Screens](#app-screens) &nbsp;|&nbsp; [Features](#all-features) &nbsp;|&nbsp; [Architecture](docs/architecture.md) &nbsp;|&nbsp; [Plan](docs/PLAN.md) &nbsp;|&nbsp; [Status](docs/STATUS.md) &nbsp;|&nbsp; [Credits](CREDITS.md)
 
 </div>
 
-**Phase 1 of 8 is built.** You can add a lecture, get captions, watch, read and export. Real captions have been tried only on a 9-second English clip with a computer voice, so we do not know yet how accurate they are on a lecture or in Bangla.
+**Phases 1 and 2 of 8 are built.** You can add a lecture, get captions, see which words are doubtful, correct them, ask someone to check, and export. It runs on your own computer and is not online yet. Real captions have been tried only on a 9-second English clip with a computer voice, so we do not know yet how accurate they are on a lecture or in Bangla.
 
 ## In one minute
 
 **The problem.** A student who cannot hear the teacher misses the lecture. Teachers in Bangladesh often mix Bangla and English in one sentence, and speech tools still make many mistakes in Bangla.
 
-**What BodhSetu does.** The student adds a lecture file and gets large, synced captions, with a transcript that follows the video. Later phases add corrections, live classroom captions, translation, notes and questions.
+**What BodhSetu does.** The student adds a lecture file and gets large, synced captions, with a transcript that follows the video. Words the computer doubted get a dotted line, and the student, a classmate or a teacher can correct them. Later phases add live classroom captions, translation, notes and questions.
 
 **What is different.** It does not hide doubt. The original words are never overwritten, nothing needs hearing to be checked, and every AI answer will link to the moment the teacher said it.
 
@@ -38,15 +38,15 @@ flowchart TB
     B <--> R
     C <--> R
     D <--> R
-    classDef blue fill:#2A71AB,stroke:#2A71AB,color:#FFFFFF
-    classDef pale fill:#E4F2FF,stroke:#4D93CF,color:#161616
-    classDef gold fill:#F5A91F,stroke:#C98200,color:#161616
-    class A blue
-    class B,C,D pale
+    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
+    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
+    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
+    class A,B blue
+    class C,D pale
     class R gold
 ```
 
-<sub>Dark blue is built. Pale blue is planned.</sub>
+<sub>Dark green is built. Pale green is planned.</sub>
 
 ## The problem
 
@@ -69,7 +69,7 @@ The last two rows explain two of our choices: we do not use plain Whisper, and w
 
 ## How a pause becomes a caption time
 
-This is the heart of Phase 1. The speech service returns good text but **no times** [[4]](CREDITS.md#references), and captions without times are useless. So we measure the times ourselves.
+The speech service returns good text but **no times** [[4]](CREDITS.md#references), and captions without times are useless. So we measure the times ourselves.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 34}}}%%
@@ -81,10 +81,10 @@ flowchart TB
     T --> S[("<b>Segments</b><br/>original text, measured time, word confidence")]
     S --> C["<b>Captions</b><br/>two lines of about 42 visible characters"]
     S --> X["<b>Transcript and export</b><br/>click a line to jump, SRT and VTT"]
-    classDef blue fill:#2A71AB,stroke:#2A71AB,color:#FFFFFF
-    classDef pale fill:#E4F2FF,stroke:#4D93CF,color:#161616
-    classDef gold fill:#F5A91F,stroke:#C98200,color:#161616
-    classDef dark fill:#161616,stroke:#161616,color:#FFFFFF
+    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
+    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
+    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
+    classDef dark fill:#061A1B,stroke:#0C3B3C,color:#FFFFFF
     class F pale
     class L,P,C,X blue
     class T dark
@@ -93,15 +93,58 @@ flowchart TB
 
 Speech that goes on without a pause is cut at its quietest moment, so nothing is thrown away.
 
+## From a doubtful word to a corrected one
+
+The speech service says how sure it was of each word [[4]](CREDITS.md#references). BodhSetu shows that doubt, so nobody has to hear a word to know that it may be wrong.
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 34}}}%%
+flowchart TB
+    U["<b>Doubtful words</b><br/>confidence below 0.6 gets a dotted line"]
+    U --> G["<b>Suggestion</b><br/>from course words, then from a language model if it is on"]
+    U --> H["<b>A person</b><br/>the student, a classmate or a teacher"]
+    G -->|"yes or no"| H
+    H --> K[("<b>Correction</b><br/>a new row, with who and when")]
+    K --> C["<b>Captions, transcript, SRT and VTT</b><br/>show the latest correction"]
+    K -.->|"undo"| O[("<b>First version</b><br/>never changed")]
+    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
+    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
+    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
+    class U,C blue
+    class G,H pale
+    class K,O gold
+```
+
 ## Main feature: captions a student can use
 
 - **Below the video, not on it.** Slides often have text at the bottom. Captions get their own band, so they never cover it.
 - **Set to your eyes.** Size, colours and line spacing can be changed and are remembered.
 - **A transcript that follows.** The current line is marked by colour, weight and an arrow, never by colour alone. Click a line to jump there.
+- **Doubt you can see.** Doubtful words have a dotted line, in the captions and in the transcript.
 - **Works without a mouse.** Every control can be reached with the keyboard.
 - **Correct Bangla.** `ক্ষ` counts as one character, because that is what the reader sees. Lines never break inside a word.
 - **Your choice about the file.** Keep the video, or keep only the transcript.
 - **Honest when it fails.** The student sees the reason and a retry button, and the file stays safe.
+
+## App screens
+
+The captions in these pictures are **made up for the demo**, and the yellow banner in the app says so.
+
+| Watch and read | Correct a line |
+|:---:|:---:|
+| <img src="assets/screens/lecture-light.png" alt="Lecture page in the light theme. Captions sit below a slide, and the transcript beside it marks the current line. The word row has a dotted line." width="100%"> | <img src="assets/screens/correct-dark.png" alt="Lecture page in the dark theme. Under a line with a doubtful word, a box is open to correct what the teacher said." width="100%"> |
+
+| Your lectures | Course words |
+|:---:|:---:|
+| <img src="assets/screens/library-light.png" alt="Library page with a form to add a lecture file and two lectures grouped by course." width="100%"> | <img src="assets/screens/words.png" alt="Course words for Databases: 3NF, First Normal Form, Foreign key, Normalization and Primary key, with boxes to add more or read a slide PDF." width="100%"> |
+
+| Home, light | Home, dark |
+|:---:|:---:|
+| <img src="assets/screens/landing-light.png" alt="Home page in the light theme: Lectures you can read, above a 3D bridge where sound bars become words." width="100%"> | <img src="assets/screens/landing-dark.png" alt="The same home page in the dark theme." width="100%"> |
+
+| Home on a phone | Reading | Correcting | What a teacher sees |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/screens/landing-phone.png" alt="Home page at phone size." width="100%"> | <img src="assets/screens/lecture-phone.png" alt="Transcript at phone size in the dark theme, with one doubtful word." width="100%"> | <img src="assets/screens/correct-phone.png" alt="Correcting a line at phone size." width="100%"> | <img src="assets/screens/review-phone.png" alt="Review page at phone size, asking a teacher to check one lecture." width="100%"> |
 
 ## All features
 
@@ -110,9 +153,12 @@ Speech that goes on without a pause is cut at its quietest moment, so nothing is
 | **Read** | Captions from a file | Synced captions for video and sound files | 1 | **Built** |
 | | Player and transcript | Speed, seek, full screen, click to jump | 1 | **Built** |
 | | Library and export | Lectures by course, SRT and VTT files | 1 | **Built** |
-| **Trust** | Uncertain words | Words that may be wrong look different | 2 | Planned |
-| | Course terms | Technical words the service should expect | 2 | Planned |
-| | Corrections and review link | A classmate or teacher confirms a word | 2 | Planned |
+| **Trust** | Uncertain words | Words that may be wrong look different | 2 | **Built** |
+| | Course words | Technical words the service should expect, typed or found in a slide PDF | 2 | **Built** |
+| | Suggested corrections | A better word, used only if a person accepts it | 2 | **Built** |
+| | Corrections and history | Fix a line, see every version, undo | 2 | **Built** |
+| | Review link | A classmate or teacher checks one lecture, until the link ends | 2 | **Built** |
+| | Transcribe again | New captions that keep your corrections | 2 | **Built** |
 | **Join live** | Classroom captions | Read along from a phone near the teacher | 3 | Planned |
 | | Visual and vibration alerts | A flash for words such as "exam" or "quiz" | 3 | Planned |
 | **Learn** | Translation | Bangla, English and Hindi beside the original | 4 | Planned |
@@ -129,13 +175,15 @@ We will not make our own captions for YouTube videos, because its rules do not a
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 460, "nodeSpacing": 24, "rankSpacing": 32}}}%%
 flowchart TB
-    W["<b>Website: Next.js</b><br/>library, upload, player, transcript, caption settings"]
-    A["<b>API: FastAPI</b><br/>uploads, lectures, captions, export"]
-    R[("<b>PostgreSQL</b><br/>lectures, segments, jobs")]
+    W["<b>Website: Next.js</b><br/>library, player, transcript, corrections, review page"]
+    A["<b>API: FastAPI</b><br/>lectures, corrections, course words, review links"]
+    R[("<b>PostgreSQL</b><br/>lectures, segments, corrections, jobs")]
     F[("<b>File storage</b><br/>videos and sound, on this computer")]
     J["<b>Worker</b><br/>extract, convert, cut, transcribe"]
     P["<b>Speech interface</b><br/>one contract for every service"]
     O["<b>OpenAI</b><br/>gpt-transcribe"]
+    M["<b>Language model interface</b><br/>optional, suggestions only"]
+    N["<b>OpenAI</b><br/>gpt-6-luna"]
     S["<b>Later</b><br/>Soniox, Sarvam, Deepgram"]
     W --> A
     A <--> R
@@ -146,14 +194,16 @@ flowchart TB
     J --> P
     P --> O
     P -.-> S
-    classDef blue fill:#2A71AB,stroke:#2A71AB,color:#FFFFFF
-    classDef pale fill:#E4F2FF,stroke:#4D93CF,color:#161616
-    classDef gold fill:#F5A91F,stroke:#C98200,color:#161616
-    classDef dark fill:#161616,stroke:#161616,color:#FFFFFF
+    A --> M
+    M --> N
+    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
+    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
+    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
+    classDef dark fill:#061A1B,stroke:#0C3B3C,color:#FFFFFF
     class W,S pale
-    class A,J,P blue
+    class A,J,P,M blue
     class R,F gold
-    class O dark
+    class O,N dark
 ```
 
 | Part | Tool | Why we chose it |
@@ -163,7 +213,9 @@ flowchart TB
 | Database and job list | PostgreSQL | Also hands out jobs, so no extra queue service is needed |
 | Sound and video | FFmpeg | Reads every format we accept |
 | Speech to text | OpenAI `gpt-transcribe` | Made for mixed languages, and accepts course terms as hints |
-| Font | Noto Sans Bengali | Correct Bangla letters, stored with the app |
+| Suggested corrections | OpenAI `gpt-6-luna` | The low-cost model, and it can be turned off |
+| Home page 3D | three.js | Draws the bridge in the browser. The page works without it |
+| Fonts | Noto Sans Bengali, Anek Bangla | Correct Bangla letters, stored with the app |
 | Tests | pytest, Playwright, axe | Logic, real browser and accessibility |
 
 More detail: [file to captions, database and failure handling](docs/architecture.md)
@@ -178,7 +230,7 @@ Each result comes from a rule that anyone can check.
 \text{confidence} = e^{\,\min(\text{token log probability})} \qquad e^{-1.0} = 0.37
 ```
 
-If the service sends no score, we store "missing". We never guess one.
+If the service sends no score, we store "missing". We never guess one. A word below 0.6 gets a dotted line. **0.6 is a starting value**: real lectures must show whether it is a good one.
 
 **2. Caption time.** Speech that is too long for one caption is shown as several, which share its measured time by length.
 
@@ -204,10 +256,15 @@ This is where each part stands today.
 | Cutting at pauses | Yes | Yes, with generated sound | Not yet |
 | OpenAI speech to text | Yes | Yes, with a stand-in for OpenAI | Not yet |
 | Captions, player and transcript | Yes | Yes, in a real browser | Not yet |
-| Word confidence | Saved, not shown | Yes | Not yet |
-| Everything from Phase 2 on | Not yet | Not yet | Not yet |
+| Doubtful words, corrections, history | Yes | Yes, in a real browser | Not yet |
+| Course words and slide PDFs | Yes | Yes | Not yet |
+| Suggested corrections | Yes | Yes, with a stand-in for OpenAI | One made-up line, correct |
+| Review link | Yes | Yes, in a real browser | Not yet |
+| Everything from Phase 3 on | Not yet | Not yet | Not yet |
 
-**Measured on one PC, 28 December 2026, with demo captions:**
+Whether course words really lead to fewer mistakes is **not measured yet**.
+
+**Measured on one PC, 28 to 30 December 2026, with demo captions:**
 
 | Test | Result |
 |---|---:|
@@ -241,7 +298,7 @@ python scripts/dev.py
 python scripts/check.py
 ```
 
-OpenAI charges USD 0.0045 a minute for `gpt-transcribe` [[4]](CREDITS.md#references), about USD 0.27 for a one-hour lecture. To try the app for free with made-up captions, set `SPEECH_PROVIDER=fake` in `.env`.
+OpenAI charges USD 0.0045 a minute for `gpt-transcribe` [[4]](CREDITS.md#references), about USD 0.27 for a one-hour lecture. To turn off suggested corrections, set `LLM_MODEL=` in `.env`; everything else still works. To try the app for free with made-up captions, set `SPEECH_PROVIDER=fake` in `.env`.
 
 <details>
 <summary><b>What is in each folder</b></summary>
@@ -253,7 +310,7 @@ api/        FastAPI app, worker, speech services, database changes, tests
 web/        Next.js website and browser tests
 scripts/    dev.py starts everything, check.py checks everything
 docs/       plan, status and architecture
-assets/     pictures for this page
+assets/     banner and app screens
 ```
 
 </details>
@@ -264,7 +321,7 @@ assets/     pictures for this page
 |---|---|
 | **Phase 1:** captions from a file | Built, waiting for the first real lecture |
 | **Phase 0:** speech test | Measure accuracy on five real Bangla-English lectures |
-| **Phase 2:** trust | Uncertain words, course terms, corrections, review link |
+| **Phase 2:** trust | Built, waiting for the first real lecture |
 | **Phase 3:** live | Classroom captions and visual alerts |
 | **Phase 4:** learning | Translation, notes, questions, search |
 | **Phase 5:** first users | Accounts, privacy and deployment |
@@ -278,7 +335,8 @@ What finishes each phase: [docs/PLAN.md](docs/PLAN.md)
 
 **What it cannot do**
 
-- Captions can be wrong and still look right. Until Phase 2, the app only gives a general warning.
+- A word without a dotted line can still be wrong. The line shows only what the service itself doubted.
+- A review link opens only on this computer until the app is online.
 - There is no word-by-word highlighting, because the current service gives no word times.
 - It cannot promise good results when the teacher is far from the microphone.
 - It has no accounts yet, so it answers only on your own computer.
@@ -286,9 +344,9 @@ What finishes each phase: [docs/PLAN.md](docs/PLAN.md)
 **How we use AI with care**
 
 - **The original stays.** The database itself refuses any change to the first transcript.
-- **People confirm.** AI corrections will be suggestions until a person accepts them.
+- **People confirm.** AI corrections are only suggestions until a person accepts them.
 - **No false certainty.** We never promise 100% accuracy and never make up a score.
-- **You know where the sound goes.** The upload form says that it is sent to OpenAI.
+- **You know where the sound goes.** The upload form says that it is sent to OpenAI, with the course words. Lines are sent only when you ask for suggestions.
 
 Privacy, and how to report a problem: [SECURITY.md](SECURITY.md)
 

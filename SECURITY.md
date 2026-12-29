@@ -5,7 +5,10 @@ BodhSetu runs only on your own computer for now. It has no accounts yet, so do n
 ## Where your data goes
 
 - Lecture files, transcripts and the database stay on your computer.
-- The sound is sent to OpenAI in short pieces to make the captions, together with the course name and lecture title. The upload form says that the sound is sent.
+- The sound is sent to OpenAI in short pieces to make the captions, together with the course name, course words and lecture title. The upload form says that the sound is sent.
+- If you press "Suggest corrections", the lines around doubtful words are sent to OpenAI too. Nothing is sent before you press it.
+- Slide PDFs are read on your computer and are not saved.
+- A review link opens one lecture for anyone who has it, until it ends or you cancel it. Only a hash of the link is stored.
 - The API key lives in `.env`, which git ignores. It never reaches the browser.
 - Transcript text is never written to the logs.
 

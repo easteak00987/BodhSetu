@@ -626,6 +626,8 @@ section > h3 {
   font-weight: 400;
 }
 .links {
+  display: grid;
+  gap: 0.5rem;
   list-style: none;
 }
 .links li {
