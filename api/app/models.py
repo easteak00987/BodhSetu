@@ -29,6 +29,25 @@ class Course(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     name: Mapped[str]
 
+    terms: Mapped[list["GlossaryTerm"]] = relationship(
+        order_by="GlossaryTerm.term", cascade="all, delete-orphan", passive_deletes=True
+    )
+
+
+class GlossaryTerm(Base):
+    """A word the teacher uses in this course. Sent to the speech service as a hint."""
+
+    __tablename__ = "glossary_terms"
+    __table_args__ = (UniqueConstraint("course_id", "term"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id", ondelete="CASCADE"))
+    term: Mapped[str]
+    other_spellings: Mapped[list[str]] = mapped_column(JSON, default=list)
+    source: Mapped[str] = mapped_column(default="student")  # student | slides
+    created_at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
+
 
 class Lecture(Base):
     __tablename__ = "lectures"
@@ -50,12 +69,15 @@ class Lecture(Base):
     provider: Mapped[str | None]
     model: Mapped[str | None]
     billed_seconds: Mapped[float | None]
+    version: Mapped[int] = mapped_column(default=0)  # of the transcript shown; 0: none yet
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
     course: Mapped[Course | None] = relationship()
     job: Mapped["Job"] = relationship(cascade="all, delete-orphan", passive_deletes=True)
     segments: Mapped[list["Segment"]] = relationship(
-        order_by="Segment.position", cascade="all, delete-orphan", passive_deletes=True
+        primaryjoin="and_(Segment.lecture_id == Lecture.id, Segment.version == Lecture.version)",
+        order_by="Segment.position",
+        viewonly=True,
     )
 
 
@@ -63,11 +85,12 @@ class Segment(Base):
     """`original_text` can never change: a database trigger refuses it."""
 
     __tablename__ = "segments"
-    __table_args__ = (UniqueConstraint("lecture_id", "position"),)
+    __table_args__ = (UniqueConstraint("lecture_id", "version", "position"),)
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     lecture_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("lectures.id", ondelete="CASCADE"))
+    version: Mapped[int] = mapped_column(default=1)
     position: Mapped[int]
     start_ms: Mapped[int]
     end_ms: Mapped[int]
@@ -76,6 +99,45 @@ class Segment(Base):
     words: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
     provider: Mapped[str]
     model: Mapped[str]
+
+    revisions: Mapped[list["SegmentRevision"]] = relationship(
+        order_by="SegmentRevision.created_at",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        lazy="selectin",
+    )
+
+
+class SegmentRevision(Base):
+    __tablename__ = "segment_revisions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    segment_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("segments.id", ondelete="CASCADE"), index=True
+    )
+    text: Mapped[str]
+    kind: Mapped[str]  # suggested | confirmed
+    made_by: Mapped[str]  # student | classmate | teacher | ai
+    created_at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
+    undone_at: Mapped[datetime | None]  # undone by the student, or a suggestion turned down
+
+
+class ReviewLink(Base):
+    """Lets one classmate or teacher read and correct one lecture, for a while."""
+
+    __tablename__ = "review_links"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    lecture_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("lectures.id", ondelete="CASCADE"), index=True
+    )
+    token_hash: Mapped[str] = mapped_column(unique=True)  # the token itself is never stored
+    role: Mapped[str]  # classmate | teacher
+    created_at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
+    expires_at: Mapped[datetime]
+    cancelled_at: Mapped[datetime | None]
 
 
 class Job(Base):

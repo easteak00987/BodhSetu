@@ -6,8 +6,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app import courses, lectures, reviews
 from app.config import settings
-from app.lectures import router
 
 live = settings.app_env == "production"
 app = FastAPI(
@@ -16,7 +16,8 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None if live else "/openapi.json",
 )
-app.include_router(router)
+for part in (lectures, courses, reviews):
+    app.include_router(part.router)
 
 
 class Status(BaseModel):

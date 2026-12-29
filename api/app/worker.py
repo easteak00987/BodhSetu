@@ -13,6 +13,7 @@ from sqlalchemy import and_, func, or_, select, update
 
 from app import media, storage
 from app.config import settings
+from app.corrections import carry_over
 from app.db import Session
 from app.models import Job, Lecture, Segment
 from app.speech import get_provider
@@ -77,15 +78,19 @@ class Claim:
                 return False
             lecture = db.get_one(Lecture, self.lecture_id)
             job.status, job.error = ("failed", error) if transcript is None else ("done", None)
-            lecture.status = "failed" if transcript is None else "ready"
             if transcript is None:
+                lecture.status = _after_failure(lecture)
                 return True
+            lecture.status = "ready"
+            earlier = list(lecture.segments)
+            lecture.version += 1
             lecture.provider, lecture.model = provider, transcript.model
             lecture.billed_seconds = transcript.billed_seconds
-            db.add_all(
+            segments = [
                 Segment(
                     user_id=lecture.user_id,
                     lecture_id=lecture.id,
+                    version=lecture.version,
                     position=i,
                     start_ms=piece.start_ms,
                     end_ms=piece.end_ms,
@@ -96,10 +101,17 @@ class Claim:
                     model=transcript.model,
                 )
                 for i, piece in enumerate(transcript.pieces)
-            )
+            ]
+            carry_over(earlier, segments)
+            db.add_all(segments)
             if not lecture.keep_media and transcript.pieces:
                 lecture.media_file = None
         return True
+
+
+def _after_failure(lecture: Lecture) -> str:
+    """If "Transcribe again" fails, the earlier captions are still there and still shown."""
+    return "ready" if lecture.version else "failed"
 
 
 def claim_next() -> Claim | None:
@@ -117,7 +129,8 @@ def claim_next() -> Claim | None:
         if job.attempts >= MAX_ATTEMPTS:
             job.status = "failed"
             job.error = "Making captions stopped unexpectedly several times. You can retry."
-            db.get_one(Lecture, job.lecture_id).status = "failed"
+            lecture = db.get_one(Lecture, job.lecture_id)
+            lecture.status = _after_failure(lecture)
             return None
         job.status, job.stage, job.progress = "running", "preparing", 0
         job.attempts += 1
@@ -154,6 +167,7 @@ def _transcribe(claim: Claim) -> Transcript:
         source = folder / lecture.media_file
         course = lecture.course.name if lecture.course else ""
         title = lecture.title
+        terms = [term.term for term in lecture.course.terms] if lecture.course else []
 
     info = media.probe(source)
     audio = folder / "audio.wav"
@@ -172,7 +186,9 @@ def _transcribe(claim: Claim) -> Transcript:
             )
 
     claim.progress("transcribing", 0)
-    options = SpeechOptions(description=f"University lecture. Course: {course}. Title: {title}")
+    options = SpeechOptions(
+        terms=terms, description=f"University lecture. Course: {course}. Title: {title}"
+    )
     return asyncio.run(
         get_provider().transcribe_file(audio, options, lambda p: claim.progress("transcribing", p))
     )

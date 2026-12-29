@@ -10,7 +10,7 @@ MIXED = "আজ আমরা Database Normalization নিয়ে আলোচ
 class Spoken:
     start_ms: int
     end_ms: int
-    original_text: str
+    text: str
 
 
 def test_visible_length_counts_what_a_reader_sees() -> None:

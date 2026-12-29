@@ -17,7 +17,7 @@ class Timed(Protocol):
     @property
     def end_ms(self) -> int: ...
     @property
-    def original_text(self) -> str: ...
+    def text(self) -> str: ...
 
 
 @dataclass
@@ -31,7 +31,7 @@ class Cue:
 def build_cues(segments: Iterable[Timed]) -> list[Cue]:
     cues: list[Cue] = []
     for index, segment in enumerate(segments):
-        pages = paginate(segment.original_text)
+        pages = paginate(segment.text)
         lengths = [sum(map(visible_length, page)) for page in pages]
         # A long segment shares its measured time between its captions by length. This is only
         # for display and is never stored as a measured time.

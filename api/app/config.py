@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     web_origin: str = "http://localhost:3010"
     speech_provider: Literal["openai", "fake"] = "openai"
     openai_api_key: str = ""
+    # Suggests corrections. Leave empty to turn the language model off; everything else still works.
+    llm_model: str = "gpt-6-luna"
+    # A word below this confidence is shown as unsure. To be set from real lectures (Phase 0).
+    unsure_below: float = 0.6
     max_upload_mb: int = 4096
     max_lecture_minutes: int = 240
 
