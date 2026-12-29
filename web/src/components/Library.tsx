@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { WaveformIcon } from "@phosphor-icons/react/dist/ssr/Waveform";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { FileTextIcon } from "@phosphor-icons/react/dist/ssr/FileText";
+import { FilmSlateIcon } from "@phosphor-icons/react/dist/ssr/FilmSlate";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { clock, type Lecture, send, useLive } from "@/lib/api";
 import { HoldButton } from "./HoldButton";
@@ -54,7 +57,9 @@ export function Library() {
         </div>
       )}
       {data?.length === 0 && (
-        <p className="hint">Nothing here yet. Choose a lecture file above to get captions.</p>
+        <div className="nothing">
+          <p>Nothing here yet. Choose a lecture file above to get captions.</p>
+        </div>
       )}
       {groups.map(
         ({ course, lectures }) =>
@@ -65,6 +70,9 @@ export function Library() {
                 {lectures.map((lecture) => (
                   <li key={lecture.id} data-leaving={leaving === lecture.id || undefined}>
                     <div className="lecture">
+                      <span className="kind" aria-hidden>
+                        <Kind lecture={lecture} />
+                      </span>
                       <div className="about">
                         <Link href={`/lectures/${lecture.id}`}>{lecture.title}</Link>
                         <p className="hint">
@@ -123,6 +131,11 @@ export function Library() {
       )}
     </>
   );
+}
+
+function Kind({ lecture }: { lecture: Lecture }) {
+  if (!lecture.has_media) return <FileTextIcon weight="duotone" />;
+  return lecture.has_video ? <FilmSlateIcon weight="duotone" /> : <WaveformIcon weight="bold" />;
 }
 
 function Dialog({

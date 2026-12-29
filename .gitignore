@@ -14,3 +14,5 @@ playwright-report/
 
 .next-e2e/
 test-results-media/
+
+*.tmp.*

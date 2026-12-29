@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**", ".next-e2e/**",
     // The browser tests delete these while lint is running.
     "test-results/**", "test-results-media/**", "playwright-report/**",
+    "*.tmp.mjs",
     "out/**",
     "build/**",
     "next-env.d.ts",

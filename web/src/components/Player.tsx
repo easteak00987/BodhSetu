@@ -14,6 +14,7 @@ import {
   SPACING,
   useCaptionSettings,
 } from "@/lib/captionSettings";
+import { Pills } from "./Pills";
 
 export type PlayerHandle = { jump: (ms: number) => void };
 
@@ -235,21 +236,21 @@ export function Player({
           />
           Show captions
         </label>
-        <Choice
+        <Pills
           name="Size"
-          options={SIZES}
+          options={Object.keys(SIZES) as (keyof typeof SIZES)[]}
           value={captions.size}
           onChange={(size) => changeCaptions({ size })}
         />
-        <Choice
+        <Pills
           name="Colours"
-          options={COLOURS}
+          options={Object.keys(COLOURS) as (keyof typeof COLOURS)[]}
           value={captions.colours}
           onChange={(colours) => changeCaptions({ colours })}
         />
-        <Choice
+        <Pills
           name="Line spacing"
-          options={SPACING}
+          options={Object.keys(SPACING) as (keyof typeof SPACING)[]}
           value={captions.spacing}
           onChange={(spacing) => changeCaptions({ spacing })}
         />
@@ -270,34 +271,5 @@ export function Player({
         </dl>
       </details>
     </section>
-  );
-}
-
-function Choice<T extends string>({
-  name,
-  options,
-  value,
-  onChange,
-}: {
-  name: string;
-  options: Record<T, unknown>;
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <fieldset className="choice">
-      <legend>{name}</legend>
-      {(Object.keys(options) as T[]).map((option) => (
-        <label key={option}>
-          <input
-            type="radio"
-            name={name}
-            checked={value === option}
-            onChange={() => onChange(option)}
-          />
-          {option}
-        </label>
-      ))}
-    </fieldset>
   );
 }

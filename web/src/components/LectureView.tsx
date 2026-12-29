@@ -25,7 +25,7 @@ export function LectureView({ id }: { id: string }) {
       <div className="empty">
         <h1>This lecture cannot be shown</h1>
         <p role="alert">{error}</p>
-        <Link href="/">Go to your lectures</Link>
+        <Link href="/library">Go to your lectures</Link>
       </div>
     ) : (
       <div className="skeleton player-shape" aria-hidden>
@@ -38,7 +38,7 @@ export function LectureView({ id }: { id: string }) {
 
   return (
     <>
-      <Link className="back" href="/">
+      <Link className="back" href="/library">
         All lectures
       </Link>
       <div className="heading">

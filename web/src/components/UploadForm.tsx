@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { upload } from "@/lib/api";
 
 const ACCEPT = ".mp4,.mkv,.webm,.mp3,.m4a,.wav";
+
+const BARS = Array.from({ length: 72 }, (_, i) =>
+  Math.round(14 + 86 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.23 + 0.6))),
+);
 
 export function UploadForm({ courses, onDone }: { courses: string[]; onDone: () => void }) {
   const [file, setFile] = useState<File>();
@@ -80,6 +85,16 @@ export function UploadForm({ courses, onDone }: { courses: string[]; onDone: () 
           choose(e.dataTransfer.files[0]);
         }}
       >
+        {/* The sound wave fills with colour as the file goes up. */}
+        <div className="wave" aria-hidden data-busy={busy || undefined}>
+          {BARS.map((height, i) => (
+            <i
+              key={i}
+              data-full={(busy && i / BARS.length < part) || undefined}
+              style={{ "--h": `${height}%`, "--i": i } as React.CSSProperties}
+            />
+          ))}
+        </div>
         <label htmlFor="file">Lecture file</label>
         <input
           ref={input}
@@ -152,7 +167,12 @@ export function UploadForm({ courses, onDone }: { courses: string[]; onDone: () 
         {error}
       </p>
       <p role="status" className="hint">
-        {added && `“${added}” was added. You can close this page while captions are made.`}
+        {added && (
+          <>
+            <CheckIcon aria-hidden weight="bold" className="draw" /> “{added}” was added. You can
+            close this page while captions are made.
+          </>
+        )}
       </p>
     </form>
   );

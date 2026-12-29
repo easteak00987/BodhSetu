@@ -6,7 +6,7 @@ const LINE_1 = "আজ আমরা Database Normalization নিয়ে আ�
 const LINE_2 = "First Normal Form মানে প্রতিটি column-এ একটি করে value থাকবে।".normalize("NFC");
 
 async function add(page: Page, title: string, { course = "", keep = true } = {}) {
-  await page.goto("/");
+  await page.goto("/library");
   await page.getByLabel("Lecture file").setInputFiles(VIDEO);
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Course (optional)").fill(course);
@@ -58,6 +58,30 @@ test("upload a lecture and watch it with synced captions", async ({ page }) => {
   expect(file.suggestedFilename()).toBe("Synced.srt");
 });
 
+test("the landing page works, and the theme is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lectures you can read.");
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await accessible(page);
+    const extra = await page.evaluate(() => document.body.scrollWidth - innerWidth);
+    expect(extra).toBeLessThanOrEqual(0);
+  }
+  await page.getByRole("button", { name: "Yes, fix it" }).click();
+  await expect(page.getByText("First version: “normal station”.")).toBeVisible();
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await accessible(page);
+  await page.getByRole("link", { name: "Add a lecture" }).first().click();
+  await expect(page.getByLabel("Lecture file")).toBeVisible();
+  for (const path of ["/privacy", "/terms", "/nothing-here"]) {
+    await page.goto(path);
+    await accessible(page);
+  }
+});
+
 test("caption settings change the captions and are remembered", async ({ page }) => {
   await add(page, "Settings");
   await open(page, "Settings");
@@ -100,7 +124,7 @@ test("keep only the transcript", async ({ page }) => {
 });
 
 test("a wrong file is refused with a reason", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/library");
   await page.getByLabel("Lecture file").setInputFiles({
     name: "lecture.mp4",
     mimeType: "video/mp4",
