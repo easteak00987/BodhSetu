@@ -16,14 +16,46 @@ export type Lecture = {
   demo: boolean;
   created_at: string;
 };
-export type Segment = { id: string; start_ms: number; end_ms: number; text: string };
+export type Segment = {
+  id: string;
+  start_ms: number;
+  end_ms: number;
+  text: string;
+  unsure: number[];
+  corrected: boolean;
+  suggestion: string | null;
+};
 export type Cue = { segment: number; start_ms: number; end_ms: number; lines: string[] };
 export type LectureDetail = Lecture & {
   provider: string | null;
   model: string | null;
+  has_confidence: boolean;
+  can_suggest: boolean;
   segments: Segment[];
   cues: Cue[];
 };
+
+export type Term = {
+  id: string;
+  term: string;
+  other_spellings: string[];
+  source: "student" | "slides";
+};
+export type Course = { id: string; name: string; terms: Term[] };
+export type History = {
+  original_text: string;
+  revisions: {
+    text: string;
+    kind: "suggested" | "confirmed";
+    made_by: "student" | "classmate" | "teacher" | "ai";
+    created_at: string;
+    undone: boolean;
+  }[];
+};
+export type ReviewLink = { id: string; role: "classmate" | "teacher"; expires_at: string };
+export type Review = Pick<LectureDetail, "title" | "course" | "has_video" | "has_media" | "demo"> &
+  Pick<LectureDetail, "segments" | "cues" | "has_confidence"> &
+  Pick<ReviewLink, "role" | "expires_at">;
 
 const OFFLINE = "BodhSetu is not answering. Check that it is running, then try again.";
 
@@ -43,8 +75,8 @@ export async function send<T>(path: string, method = "GET", body?: unknown): Pro
     response = await fetch(`${API}/api${path}`, {
       method,
       cache: "no-store",
-      headers: body ? { "Content-Type": "application/json" } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body && !(body instanceof Blob) ? { "Content-Type": "application/json" } : undefined,
+      body: body instanceof Blob ? body : body ? JSON.stringify(body) : undefined,
     });
   } catch {
     throw new Error(OFFLINE);

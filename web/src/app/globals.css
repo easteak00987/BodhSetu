@@ -203,6 +203,7 @@ label input[type="checkbox"] {
 button,
 .button,
 select,
+textarea,
 input:not([type="radio"], [type="checkbox"], [type="range"]) {
   min-height: 44px;
   border-radius: var(--radius);
@@ -266,13 +267,21 @@ button.danger {
   color: var(--on-danger);
 }
 input:not([type="radio"], [type="checkbox"], [type="range"]),
+textarea,
 select {
   padding: 0.375rem 0.75rem;
   border: 1px solid var(--line-strong);
   background: var(--page);
 }
-input:not([type="radio"], [type="checkbox"], [type="range"]) {
+input:not([type="radio"], [type="checkbox"], [type="range"]),
+textarea {
   width: 100%;
+}
+textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 6.5rem;
+  max-height: 40vh;
 }
 input[type="file"] {
   border: 0;
@@ -574,6 +583,66 @@ section > h3 {
   color: var(--danger-ink);
 }
 
+/* Course words, and sharing */
+.course {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  list-style: none;
+}
+.words li {
+  display: flex;
+  align-items: center;
+  padding-left: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.words small {
+  color: var(--text-2);
+}
+.words button {
+  width: 44px;
+  padding: 0;
+  background: none;
+}
+.found > div {
+  max-height: 14rem;
+  overflow-y: auto;
+}
+.found label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 400;
+}
+.links {
+  list-style: none;
+}
+.links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.made {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
 /* Dialogs */
 dialog {
   width: min(28rem, calc(100vw - 2rem));
@@ -596,7 +665,7 @@ dialog > * + *,
 dialog form > * + * {
   margin-top: 0.75rem;
 }
-dialog label + input {
+dialog label + :is(input, textarea) {
   margin-top: 0.25rem;
 }
 @keyframes rise {
@@ -675,6 +744,9 @@ dialog label + input {
   padding: 0.5em 0.75em;
   text-align: center;
   font-weight: 500;
+}
+.captions .unsure {
+  text-decoration-color: currentColor;
 }
 .captions p {
   display: flex;
@@ -790,6 +862,88 @@ details > :last-child {
   background: var(--surface);
   box-shadow: var(--shadow-2);
 }
+.line > .pencil {
+  flex: none;
+  width: 44px;
+  padding: 0;
+  margin-top: 2px;
+  background: none;
+  color: var(--text-2);
+}
+.pencil:hover,
+.pencil[aria-expanded="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.line small {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0 1.25rem 0.75rem;
+}
+.checks > p {
+  flex: 1 1 100%;
+  font-size: 0.9375rem;
+}
+.editor {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  animation: rise 160ms var(--ease);
+}
+.editor form,
+.editor form > * + * {
+  margin-top: 0.375rem;
+}
+:is(.editor, .made) button:not(.primary, .link, :hover, :active) {
+  background: var(--page);
+}
+.ask .hint {
+  margin-top: 0.5rem;
+}
+.suggestion {
+  display: grid;
+  gap: 0.625rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+button.link {
+  justify-self: start;
+  padding-inline: 0;
+  background: none;
+  text-decoration: underline;
+}
+.transcript ol.history {
+  display: grid;
+  gap: 0.75rem;
+  max-height: none;
+  padding: 0;
+}
+.history li > span {
+  display: block;
+  font-size: 0.8125rem;
+}
+.history li[data-undone] {
+  text-decoration: line-through;
+}
+.history li[data-undone] > span {
+  display: inline-block;
+  width: 100%;
+}
+.ask {
+  max-width: 44rem;
+  margin-bottom: 1.5rem;
+}
 .transcript .heading {
   min-height: 44px;
   margin: 0;
@@ -808,7 +962,13 @@ details > :last-child {
 [data-solo] .transcript ol {
   max-height: none;
 }
-.transcript li > * {
+.line {
+  display: flex;
+  align-items: flex-start;
+}
+.line > :first-child {
+  flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 4.5rem 1fr;
   justify-content: start;
@@ -827,10 +987,11 @@ details > :last-child {
 .transcript button:focus-visible {
   outline-offset: -3px;
 }
-.transcript li:not([aria-current]) > button:hover {
+.transcript li:not([aria-current]) .line > button:hover {
   background: var(--surface-2);
 }
-.transcript li[aria-current] > * {
+.transcript li[aria-current] .line {
+  border-radius: var(--radius);
   background: var(--lead-tint);
   font-weight: 600;
 }

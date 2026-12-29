@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { BookOpenTextIcon } from "@phosphor-icons/react/dist/ssr/BookOpenText";
 import { WaveformIcon } from "@phosphor-icons/react/dist/ssr/Waveform";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { FileTextIcon } from "@phosphor-icons/react/dist/ssr/FileText";
 import { FilmSlateIcon } from "@phosphor-icons/react/dist/ssr/FilmSlate";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { clock, type Lecture, send, useLive } from "@/lib/api";
+import { CourseWords } from "./CourseWords";
+import { Dialog } from "./Dialog";
 import { HoldButton } from "./HoldButton";
 import { LectureProgress } from "./Progress";
 import { UploadForm } from "./UploadForm";
@@ -19,6 +22,7 @@ export function Library() {
   const { data, error, reload } = useLive<Lecture[]>("/lectures", working);
   const [editing, setEditing] = useState<Lecture>();
   const [deleting, setDeleting] = useState<Lecture>();
+  const [words, setWords] = useState<string>();
   const [leaving, setLeaving] = useState<string>();
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -65,7 +69,16 @@ export function Library() {
         ({ course, lectures }) =>
           lectures.length > 0 && (
             <section key={course ?? ""} aria-label={course ?? "No course"}>
-              {courses.length > 0 && <h3>{course ?? "No course"}</h3>}
+              {courses.length > 0 && (
+                <div className="course">
+                  <h3>{course ?? "No course"}</h3>
+                  {course && (
+                    <button aria-label={`Course words for ${course}`} onClick={() => setWords(course)}>
+                      <BookOpenTextIcon aria-hidden /> Course words
+                    </button>
+                  )}
+                </div>
+              )}
               <ul className="lectures">
                 {lectures.map((lecture) => (
                   <li key={lecture.id} data-leaving={leaving === lecture.id || undefined}>
@@ -126,6 +139,7 @@ export function Library() {
           }}
         />
       )}
+      {words && <CourseWords course={words} onClose={() => setWords(undefined)} />}
       {deleting && (
         <DeleteDialog lecture={deleting} onDelete={remove} onClose={() => setDeleting(undefined)} />
       )}
@@ -136,32 +150,6 @@ export function Library() {
 function Kind({ lecture }: { lecture: Lecture }) {
   if (!lecture.has_media) return <FileTextIcon weight="duotone" />;
   return lecture.has_video ? <FilmSlateIcon weight="duotone" /> : <WaveformIcon weight="bold" />;
-}
-
-function Dialog({
-  title,
-  onClose,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    const element = dialog.current;
-    if (element && !element.open) element.showModal();
-    // The title is read out first, and an Enter key held too long cannot press a button here.
-    element?.querySelector("h2")?.focus();
-    return () => opener?.focus();
-  }, []);
-  return (
-    <dialog ref={dialog} onClose={onClose} aria-labelledby="dialog-title">
-      <h2 id="dialog-title" tabIndex={-1}>{title}</h2>
-      {children}
-    </dialog>
-  );
 }
 
 function EditDialog({

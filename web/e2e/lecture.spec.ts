@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { VIDEO } from "./media";
+import { LONGER, VIDEO } from "./media";
 
 const LINE_1 = "আজ আমরা Database Normalization নিয়ে আলোচনা করব।".normalize("NFC");
 const LINE_2 = "First Normal Form মানে প্রতিটি column-এ একটি করে value থাকবে।".normalize("NFC");
 
-async function add(page: Page, title: string, { course = "", keep = true } = {}) {
+async function add(page: Page, title: string, { course = "", keep = true, file = VIDEO } = {}) {
   await page.goto("/library");
-  await page.getByLabel("Lecture file").setInputFiles(VIDEO);
+  await page.getByLabel("Lecture file").setInputFiles(file);
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Course (optional)").fill(course);
   if (!keep) await page.getByLabel(/Keep only the transcript/).check();
@@ -179,6 +179,93 @@ test("everything works with only a keyboard", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Delete lecture" })).toBeFocused();
   await page.getByRole("button", { name: "Delete lecture" }).press("Enter");
   await expect(link).toHaveCount(0);
+});
+
+test("check unsure words, accept a suggestion, correct a line and undo", async ({ page }) => {
+  await add(page, "Doubts", { file: LONGER });
+  await open(page, "Doubts");
+  await expect(page.getByText("1 line to check.")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: "row (unsure)" })).toBeVisible();
+  await accessible(page);
+
+  await page.getByRole("button", { name: "Suggest corrections" }).click();
+  await expect(page.getByText("1 suggestion found.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "row (unsure)" })).toBeVisible(); // not applied
+  await page.getByRole("button", { name: "Check the next one" }).click();
+  await expect(page.getByText("The computer suggests:")).toBeVisible();
+  await accessible(page);
+  await page.getByRole("button", { name: "Yes, use it" }).click();
+  await expect(page.getByText("Corrected", { exact: true })).toBeVisible();
+  await expect(page.getByText("line to check")).toHaveCount(0);
+
+  // With the keyboard only: correct the first line.
+  const pencil = page.getByRole("button", { name: "Correct the line at 0:00" });
+  await pencil.press("Enter");
+  const box = page.getByLabel("What the teacher said");
+  await expect(box).toBeFocused();
+  await box.fill("আজ আমরা SQL শিখব।");
+  await page.getByRole("button", { name: "Save" }).press("Enter");
+  await expect(page.getByRole("button", { name: "আজ আমরা SQL শিখব।" })).toBeVisible();
+  await expect(pencil).toBeFocused();
+  await pencil.click();
+  await page.getByRole("button", { name: "Show history" }).click();
+  await expect(page.getByLabel("History of this line")).toContainText(LINE_1);
+  await accessible(page);
+  await page.getByRole("button", { name: "Undo last change" }).click();
+  await expect(page.getByRole("button", { name: LINE_1 })).toBeVisible();
+
+  // New captions keep the accepted correction.
+  await page.getByRole("button", { name: "Transcribe again" }).click();
+  await accessible(page);
+  await page.getByRole("button", { name: "Make new captions" }).click();
+  await expect(page.getByText("New captions are being made.", { exact: false })).toBeVisible();
+  await expect(page.getByText("New captions are being made.", { exact: false })).toHaveCount(0, {
+    timeout: 20_000,
+  });
+  await expect(page.getByText("Corrected", { exact: true })).toBeVisible();
+});
+
+test("a review link opens one lecture until it is cancelled", async ({ page, browser }) => {
+  await add(page, "Shared", { file: LONGER });
+  await open(page, "Shared");
+  await page.getByRole("button", { name: "Ask someone to check" }).click({ timeout: 20_000 });
+  await page.getByText("Teacher", { exact: true }).click();
+  await page.getByRole("button", { name: "Make a link" }).click();
+  const link = await page.getByLabel("Copy this link now.", { exact: false }).inputValue();
+  await accessible(page);
+
+  const teacher = await (await browser.newContext()).newPage();
+  await teacher.goto(link);
+  await expect(teacher.getByRole("heading", { name: "Shared" })).toBeVisible();
+  await expect(teacher.getByRole("link", { name: "My lectures" })).toHaveCount(0);
+  await teacher.getByRole("button", { name: "Check the next one" }).click();
+  await accessible(teacher);
+  await teacher.getByRole("button", { name: "This line is right" }).click();
+  await expect(teacher.getByText("line to check")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Cancel link: Teacher", exact: false }).click();
+  await expect(page.getByText("Links that work now")).toHaveCount(0);
+  await teacher.reload();
+  await expect(teacher.getByRole("alert").filter({ hasText: "has ended" })).toBeVisible();
+  await teacher.context().close();
+});
+
+test("course words can be added and removed", async ({ page }) => {
+  await add(page, "With words", { course: "Networks" });
+  await page.getByRole("button", { name: "Course words for Networks" }).click();
+  await page.getByLabel("Add words, one on each line").fill("TCP\nSubnet Mask = sabnet mask");
+  await page.getByRole("button", { name: "Add words" }).click();
+  const words = page.getByRole("list", { name: "Words in this course" });
+  await expect(words.getByRole("listitem")).toHaveCount(2);
+  await accessible(page);
+  await page.getByRole("button", { name: "Remove TCP" }).click();
+  await expect(words.getByRole("listitem")).toHaveCount(1);
+  await page.getByLabel("Or find words in your slides (PDF)").setInputFiles({
+    name: "slides.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("not a pdf"),
+  });
+  await expect(page.getByRole("alert").filter({ hasText: "not a PDF" })).toBeVisible();
 });
 
 test("a quick click does not delete, holding does", async ({ page }) => {

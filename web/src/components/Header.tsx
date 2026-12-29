@@ -9,7 +9,8 @@ import { Mark } from "./Mark";
 import { StatusBanner } from "./StatusBanner";
 
 export function Header() {
-  const home = usePathname() === "/";
+  const path = usePathname();
+  const home = path === "/";
   return (
     <header className={home ? "site over" : "site"}>
       {!home && <StatusBanner />}
@@ -26,7 +27,7 @@ export function Header() {
               <Link href="/library" className="button small">My lectures</Link>
             </>
           ) : (
-            <Link href="/library">My lectures</Link>
+            !path.startsWith("/review/") && <Link href="/library">My lectures</Link>
           )}
           <ThemeButton />
         </nav>

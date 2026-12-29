@@ -184,6 +184,10 @@ def transcript_out(lecture: Lecture) -> tuple[list[SegmentOut], list[CueOut]]:
     return segments, [CueOut(**vars(cue)) for cue in captions.build_cues(shown)]
 
 
+def has_confidence(lecture: Lecture) -> bool:
+    return any(word["confidence"] is not None for s in lecture.segments for word in s.words)
+
+
 def media_response(lecture: Lecture) -> FileResponse:
     if lecture.media_file is None:
         raise HTTPException(404, "The video was not kept.")
@@ -288,9 +292,7 @@ def get_lecture(lecture_id: uuid.UUID, user_id: UserId) -> LectureDetail:
             **_summary(lecture).model_dump(),
             provider=lecture.provider,
             model=lecture.model,
-            has_confidence=any(
-                word["confidence"] is not None for s in lecture.segments for word in s.words
-            ),
+            has_confidence=has_confidence(lecture),
             can_suggest=bool((get_llm() or spellings) and suggestions.waiting(lecture)),
             segments=segments,
             cues=cues,

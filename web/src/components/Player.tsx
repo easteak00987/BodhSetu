@@ -1,12 +1,12 @@
 "use client";
 
-import { type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { type Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { CornersOutIcon } from "@phosphor-icons/react/dist/ssr/CornersOut";
 import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
 import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
 import { SpeakerHighIcon } from "@phosphor-icons/react/dist/ssr/SpeakerHigh";
 import { SpeakerSlashIcon } from "@phosphor-icons/react/dist/ssr/SpeakerSlash";
-import { clock, type Cue } from "@/lib/api";
+import { clock, type Cue, type Segment } from "@/lib/api";
 import {
   changeCaptions,
   COLOURS,
@@ -15,6 +15,7 @@ import {
   useCaptionSettings,
 } from "@/lib/captionSettings";
 import { Pills } from "./Pills";
+import { Words } from "./Words";
 
 export type PlayerHandle = { jump: (ms: number) => void };
 
@@ -29,6 +30,7 @@ export function Player({
   src,
   title,
   hasVideo,
+  segments,
   cues,
   cue,
   onCue,
@@ -37,6 +39,7 @@ export function Player({
   src: string;
   title: string;
   hasVideo: boolean;
+  segments: Segment[];
   cues: Cue[];
   cue: number;
   onCue: (index: number) => void;
@@ -128,6 +131,20 @@ export function Player({
     return () => window.removeEventListener("keydown", onKey);
   }, [captions.show, changeSpeed, fullScreen, seek, speed, toggle]);
 
+  // Where each caption line starts, counted in words of its segment.
+  const starts = useMemo(() => {
+    let segment = -1;
+    let words = 0;
+    return cues.map((c) => {
+      if (c.segment !== segment) [segment, words] = [c.segment, 0];
+      return c.lines.map((line) => {
+        const start = words;
+        words += line.split(" ").length;
+        return start;
+      });
+    });
+  }, [cues]);
+
   const [ink, ground] = COLOURS[captions.colours];
 
   return (
@@ -160,8 +177,14 @@ export function Player({
           >
             {/* Always two lines high, so the page never jumps between captions. */}
             <p>
-              {cues[cue]?.lines.map((line) => (
-                <span key={line}>{line}</span>
+              {cues[cue]?.lines.map((line, i) => (
+                <span key={i}>
+                  <Words
+                    text={line}
+                    unsure={segments[cues[cue].segment]?.unsure ?? []}
+                    from={starts[cue][i]}
+                  />
+                </span>
               ))}
             </p>
           </div>

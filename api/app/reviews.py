@@ -21,6 +21,7 @@ from app.lectures import (
     confirm,
     find_lecture,
     find_segment,
+    has_confidence,
     media_response,
     transcript_out,
 )
@@ -54,6 +55,7 @@ class ReviewOut(BaseModel):
     has_video: bool
     has_media: bool
     demo: bool
+    has_confidence: bool
     segments: list[SegmentOut]
     cues: list[CueOut]
 
@@ -135,6 +137,7 @@ def open_review(token: str) -> ReviewOut:
             has_video=lecture.has_video,
             has_media=lecture.media_file is not None,
             demo=lecture.provider == "fake",
+            has_confidence=has_confidence(lecture),
             segments=segments,
             cues=cues,
         )
