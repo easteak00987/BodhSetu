@@ -26,6 +26,12 @@ const row = (page: Page, title: string) =>
 const time = (page: Page) => page.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime);
 
 async function accessible(page: Page) {
+  // Half-faded text has a false contrast, so let short animations end first.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.playState !== "running" || a.effect?.getComputedTiming().endTime === Infinity),
+  );
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => `${v.impact} ${v.id}: ${v.nodes[0].html}`)).toEqual([]);
 }
@@ -182,8 +188,9 @@ test("everything works with only a keyboard", async ({ page }) => {
 });
 
 test("check unsure words, accept a suggestion, correct a line and undo", async ({ page }) => {
-  await add(page, "Doubts", { file: LONGER });
-  await open(page, "Doubts");
+  const title = `Doubts ${test.info().repeatEachIndex}`;
+  await add(page, title, { file: LONGER });
+  await open(page, title);
   await expect(page.getByText("1 line to check.")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "row (unsure)" })).toBeVisible();
   await accessible(page);
@@ -226,8 +233,9 @@ test("check unsure words, accept a suggestion, correct a line and undo", async (
 });
 
 test("a review link opens one lecture until it is cancelled", async ({ page, browser }) => {
-  await add(page, "Shared", { file: LONGER });
-  await open(page, "Shared");
+  const title = `Shared ${test.info().repeatEachIndex}`;
+  await add(page, title, { file: LONGER });
+  await open(page, title);
   await page.getByRole("button", { name: "Ask someone to check" }).click({ timeout: 20_000 });
   await page.getByText("Teacher", { exact: true }).click();
   await page.getByRole("button", { name: "Make a link" }).click();
@@ -236,7 +244,7 @@ test("a review link opens one lecture until it is cancelled", async ({ page, bro
 
   const teacher = await (await browser.newContext()).newPage();
   await teacher.goto(link);
-  await expect(teacher.getByRole("heading", { name: "Shared" })).toBeVisible();
+  await expect(teacher.getByRole("heading", { name: title })).toBeVisible();
   await expect(teacher.getByRole("link", { name: "My lectures" })).toHaveCount(0);
   await teacher.getByRole("button", { name: "Check the next one" }).click();
   await accessible(teacher);
