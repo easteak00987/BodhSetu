@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="BodhSetu banner: “Lectures you can read.” A sound wave crosses a suspension bridge and becomes Bangla and English words." width="100%">
+<img src="assets/banner.png" alt="BodhSetu banner: “Sound has a readable side.” A ribbon with a sound wave turns over and shows Bangla and English words." width="100%">
 
 <div align="center">
 
@@ -6,10 +6,10 @@
 
 **Readable, synced captions for university lectures that mix Bangla and English, made for Deaf and hard-of-hearing students**
 
-![Status: Phase 2 built](https://img.shields.io/badge/status-Phase%202%20built-0C3B3C)
-![Languages: Bangla and English](https://img.shields.io/badge/languages-Bangla%20and%20English-B57500)
-![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-0C3B3C)
-![Web: Next.js](https://img.shields.io/badge/web-Next.js-B57500)
+![Status: Phase 2 built](https://img.shields.io/badge/status-Phase%202%20built-1F3FE0)
+![Languages: Bangla and English](https://img.shields.io/badge/languages-Bangla%20and%20English-C93C10)
+![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-1F3FE0)
+![Web: Next.js](https://img.shields.io/badge/web-Next.js-C93C10)
 ![License: MIT](https://img.shields.io/badge/license-MIT-6B6B6B)
 
 [**Run it**](#run-it-on-your-computer) &nbsp;|&nbsp; [Screens](#app-screens) &nbsp;|&nbsp; [Features](#all-features) &nbsp;|&nbsp; [Architecture](docs/architecture.md) &nbsp;|&nbsp; [Plan](docs/PLAN.md) &nbsp;|&nbsp; [Status](docs/STATUS.md) &nbsp;|&nbsp; [Credits](CREDITS.md)
@@ -38,9 +38,9 @@ flowchart TB
     B <--> R
     C <--> R
     D <--> R
-    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
-    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
-    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
+    classDef blue fill:#1F3FE0,stroke:#1F3FE0,color:#FFFFFF
+    classDef pale fill:#DFE5F1,stroke:#6B7691,color:#111524
+    classDef gold fill:#FF6A3D,stroke:#C93C10,color:#111524
     class A,B blue
     class C,D pale
     class R gold
@@ -81,10 +81,10 @@ flowchart TB
     T --> S[("<b>Segments</b><br/>original text, measured time, word confidence")]
     S --> C["<b>Captions</b><br/>two lines of about 42 visible characters"]
     S --> X["<b>Transcript and export</b><br/>click a line to jump, SRT and VTT"]
-    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
-    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
-    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
-    classDef dark fill:#061A1B,stroke:#0C3B3C,color:#FFFFFF
+    classDef blue fill:#1F3FE0,stroke:#1F3FE0,color:#FFFFFF
+    classDef pale fill:#DFE5F1,stroke:#6B7691,color:#111524
+    classDef gold fill:#FF6A3D,stroke:#C93C10,color:#111524
+    classDef dark fill:#0B0E18,stroke:#1F3FE0,color:#FFFFFF
     class F pale
     class L,P,C,X blue
     class T dark
@@ -107,9 +107,9 @@ flowchart TB
     H --> K[("<b>Correction</b><br/>a new row, with who and when")]
     K --> C["<b>Captions, transcript, SRT and VTT</b><br/>show the latest correction"]
     K -.->|"undo"| O[("<b>First version</b><br/>never changed")]
-    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
-    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
-    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
+    classDef blue fill:#1F3FE0,stroke:#1F3FE0,color:#FFFFFF
+    classDef pale fill:#DFE5F1,stroke:#6B7691,color:#111524
+    classDef gold fill:#FF6A3D,stroke:#C93C10,color:#111524
     class U,C blue
     class G,H pale
     class K,O gold
@@ -128,7 +128,7 @@ flowchart TB
 
 ## App screens
 
-The captions in these pictures are **made up for the demo**, and the yellow banner in the app says so.
+The captions in these pictures are **made up for the demo**, and the orange banner in the app says so.
 
 | Watch and read | Correct a line |
 |:---:|:---:|
@@ -140,7 +140,11 @@ The captions in these pictures are **made up for the demo**, and the yellow bann
 
 | Home, light | Home, dark |
 |:---:|:---:|
-| <img src="assets/screens/landing-light.png" alt="Home page in the light theme: Lectures you can read, above a 3D bridge where sound bars become words." width="100%"> | <img src="assets/screens/landing-dark.png" alt="The same home page in the dark theme." width="100%"> |
+| <img src="assets/screens/landing-light.png" alt="Home page in the light theme: “Sound has a readable side”, with a 3D ribbon that has a sound wave on one side and words on the other." width="100%"> | <img src="assets/screens/landing-dark.png" alt="The same home page in the dark theme." width="100%"> |
+
+| How pauses become captions | A doubtful word |
+|:---:|:---:|
+| <img src="assets/screens/landing-pauses.png" alt="Home page section: three Bangla and English lines whose letters are as tall as the voice is loud. The end of the last line is still flat, like a pause." width="100%"> | <img src="assets/screens/landing-loose.png" alt="Home page section: the wrong words “normal station” hang from one nail in a Bangla sentence." width="100%"> |
 
 | Home on a phone | Reading | Correcting | What a teacher sees |
 |:---:|:---:|:---:|:---:|
@@ -196,10 +200,10 @@ flowchart TB
     P -.-> S
     A --> M
     M --> N
-    classDef blue fill:#0C3B3C,stroke:#0C3B3C,color:#FFFFFF
-    classDef pale fill:#E6EEEC,stroke:#6F8A87,color:#0A2526
-    classDef gold fill:#F8B62D,stroke:#B57500,color:#0A2526
-    classDef dark fill:#061A1B,stroke:#0C3B3C,color:#FFFFFF
+    classDef blue fill:#1F3FE0,stroke:#1F3FE0,color:#FFFFFF
+    classDef pale fill:#DFE5F1,stroke:#6B7691,color:#111524
+    classDef gold fill:#FF6A3D,stroke:#C93C10,color:#111524
+    classDef dark fill:#0B0E18,stroke:#1F3FE0,color:#FFFFFF
     class W,S pale
     class A,J,P,M blue
     class R,F gold
@@ -214,7 +218,7 @@ flowchart TB
 | Sound and video | FFmpeg | Reads every format we accept |
 | Speech to text | OpenAI `gpt-transcribe` | Made for mixed languages, and accepts course terms as hints |
 | Suggested corrections | OpenAI `gpt-6-luna` | The low-cost model, and it can be turned off |
-| Home page 3D | three.js | Draws the bridge in the browser. The page works without it |
+| Home page 3D | three.js | Draws the ribbon in the browser. The page works without it |
 | Fonts | Noto Sans Bengali, Anek Bangla | Correct Bangla letters, stored with the app |
 | Tests | pytest, Playwright, axe | Logic, real browser and accessibility |
 

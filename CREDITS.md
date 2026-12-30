@@ -14,7 +14,7 @@ Next.js, React, TypeScript, FastAPI, SQLAlchemy, Alembic, PostgreSQL, pgvector, 
 
 Icons are from [Phosphor](https://phosphoricons.com). The fonts are [Noto Sans Bengali](https://fonts.google.com/noto/specimen/Noto+Sans+Bengali) and [Anek Bangla](https://fonts.google.com/specimen/Anek+Bangla), under the SIL Open Font License.
 
-The line figures on the home page are from [hairline](https://hairline.lucasmarkes.com) (MIT). The button that leans toward the pointer is Magnet from [React Bits](https://reactbits.dev) (MIT with Commons Clause).
+The button that leans toward the pointer is Magnet from [React Bits](https://reactbits.dev) (MIT with Commons Clause).
 
 ## Pictures
 

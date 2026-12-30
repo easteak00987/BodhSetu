@@ -5,7 +5,7 @@
 **Next:** 1) try one real lecture clip under 2 minutes, 2) Phase 0 (speech test, with and without course words), 3) Phase 3 (live captions).
 
 ## Front end: done
-- Home page with a 3D bridge (three.js), privacy and terms pages, light and dark theme, phone layout
+- Home page with its own idea, "sound has a readable side": a 3D ribbon (three.js) that turns from sound to words, letters as tall as the voice, a doubtful word that hangs loose, an eye chart that sets the caption size, and a paragraph whose words can be pressed. The first version (a bridge) was replaced on 30 December 2026. Also: privacy and terms pages, light and dark theme, phone layout
 - The library moved from `/` to `/library`
 
 ## Phase 2: done
@@ -59,7 +59,7 @@
 
 ## Choices made
 - The name is BodhSetu for now (it was LectureBridge) and may change. The local database keeps the name `lecturebridge`, so existing lectures are not lost
-- Two colours, river `#0c3b3c` and marigold `#f8b62d`, in `web/src/app/tokens.css`. The theme follows the system until the student changes it
+- Two colours, blue for words `#1f3fe0` and orange for sound `#ff6a3d`, in `web/src/app/tokens.css`. The theme follows the system until the student changes it
 - Noto Sans Bengali for text in both scripts, so mixed lines sit on one baseline. Anek Bangla for headings
 - `gpt-6-luna` for suggestions: the cheapest current OpenAI text model, and enough for one-word fixes in the one test made
 - `pypdf` was added to read slide PDFs
