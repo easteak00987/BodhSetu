@@ -95,17 +95,7 @@ export function Library() {
                         </p>
                       </div>
                       <div className="state">
-                        {lecture.status === "processing" && <LectureProgress lecture={lecture} />}
-                        {lecture.status === "ready" && (
-                          <span>
-                            <CheckIcon aria-hidden /> Captions ready
-                          </span>
-                        )}
-                        {lecture.status === "failed" && (
-                          <span className="failed">
-                            <WarningIcon aria-hidden /> Captions failed
-                          </span>
-                        )}
+                        <State lecture={lecture} />
                       </div>
                       <div className="row">
                         <button
@@ -144,6 +134,22 @@ export function Library() {
         <DeleteDialog lecture={deleting} onDelete={remove} onClose={() => setDeleting(undefined)} />
       )}
     </>
+  );
+}
+
+function State({ lecture }: { lecture: Lecture }) {
+  const [waited] = useState(lecture.status === "processing"); // then the tick is drawn, once
+  if (lecture.status === "processing") return <LectureProgress lecture={lecture} />;
+  if (lecture.status === "failed")
+    return (
+      <span className="failed">
+        <WarningIcon aria-hidden /> Captions failed
+      </span>
+    );
+  return (
+    <span data-new={waited || undefined}>
+      <CheckIcon aria-hidden /> Captions ready
+    </span>
   );
 }
 

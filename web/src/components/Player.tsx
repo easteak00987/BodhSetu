@@ -19,6 +19,7 @@ import { Words } from "./Words";
 
 export type PlayerHandle = { jump: (ms: number) => void };
 
+const THUMB = 16; // width of the round handle, which never leaves the bar
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
 function cueAt(cues: Cue[], ms: number): number {
@@ -52,6 +53,7 @@ export function Player({
   const [speed, setSpeed] = useState(1);
   const [volume, setVolume] = useState(1);
   const [failed, setFailed] = useState(false);
+  const [peek, setPeek] = useState<number>();
   const captions = useCaptionSettings();
 
   const update = useCallback(() => {
@@ -190,15 +192,37 @@ export function Player({
           </div>
         )}
         <div className="controls">
-          <input
-            type="range"
-            aria-label="Position in the lecture"
-            aria-valuetext={`${clock(time * 1000)} of ${clock(length * 1000)}`}
-            min={0}
-            max={Math.floor(length) || 1}
-            value={time}
-            onChange={(e) => seek(Number(e.target.value))}
-          />
+          <div className="seek">
+            <input
+              type="range"
+              aria-label="Position in the lecture"
+              aria-valuetext={`${clock(time * 1000)} of ${clock(length * 1000)}`}
+              min={0}
+              max={Math.floor(length) || 1}
+              value={time}
+              onChange={(e) => seek(Number(e.target.value))}
+              onPointerMove={(e) => {
+                const bar = e.currentTarget.getBoundingClientRect();
+                const at = (e.clientX - bar.left - THUMB / 2) / (bar.width - THUMB);
+                setPeek(Math.min(1, Math.max(0, at)));
+              }}
+              onPointerLeave={() => setPeek(undefined)}
+              onPointerCancel={() => setPeek(undefined)}
+            />
+            {length > 0 &&
+              segments.map(
+                (s) =>
+                  s.unsure.length > 0 && (
+                    <i key={s.id} style={{ "--at": s.start_ms / 1000 / length } as React.CSSProperties} />
+                  ),
+              )}
+            {peek !== undefined && length > 0 && (
+              <p className="peek" aria-hidden style={{ "--at": peek } as React.CSSProperties}>
+                <span className="number">{clock(peek * length * 1000)}</span>
+                {cues[cueAt(cues, peek * length * 1000)]?.lines.join(" ") ?? "No speech here"}
+              </p>
+            )}
+          </div>
           <div className="row">
             <button className="primary" onClick={toggle}>
               {playing ? (

@@ -21,6 +21,7 @@ export function Pills<T extends string>({
       const chosen = row.current?.querySelector<HTMLElement>("label:has(input:checked)");
       const glide = row.current?.querySelector<HTMLElement>(".glide");
       if (!chosen || !glide) return;
+      glide.style.transition = glide.style.width ? "" : "none"; // in place at first, gliding later
       glide.style.width = `${chosen.offsetWidth}px`;
       glide.style.height = `${chosen.offsetHeight}px`;
       glide.style.translate = `${chosen.offsetLeft}px ${chosen.offsetTop}px`;

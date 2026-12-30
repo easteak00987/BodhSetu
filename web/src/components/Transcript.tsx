@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { PencilSimpleIcon } from "@phosphor-icons/react/dist/ssr/PencilSimple";
 import { clock, type Segment } from "@/lib/api";
@@ -43,6 +43,21 @@ export function Transcript({
       behavior: calm ? "auto" : "smooth",
     });
   }, [current, following, editing]);
+
+  // One highlight glides from line to line.
+  useLayoutEffect(() => {
+    const panel = list.current!;
+    const row = panel.children[current]?.querySelector<HTMLElement>(".line");
+    const place = () => {
+      panel.style.setProperty("--y", `${row?.offsetTop ?? 0}px`);
+      panel.style.setProperty("--h", `${row?.offsetHeight ?? 0}px`);
+    };
+    place();
+    const watch = new ResizeObserver(place);
+    watch.observe(panel);
+    if (row) watch.observe(row);
+    return () => watch.disconnect();
+  }, [current, segments, editing]);
 
   const letGo = () => setFollowing(false);
   const unsure = segments.filter((s) => s.unsure.length || s.suggestion);
@@ -87,6 +102,7 @@ export function Transcript({
       )}
       <ol
         ref={list}
+        data-current={current >= 0 || undefined}
         tabIndex={0}
         aria-label="Transcript lines"
         onWheel={letGo}
@@ -135,6 +151,8 @@ const Line = memo(function Line({
   onEdit: (id: string) => void;
   children?: React.ReactNode;
 }) {
+  const [text, setText] = useState({ now: segment.text, before: "" });
+  if (text.now !== segment.text) setText({ now: segment.text, before: text.now });
   const inside = (
     <>
       <span className="time">
@@ -142,7 +160,7 @@ const Line = memo(function Line({
         {clock(segment.start_ms)}
       </span>
       <span>
-        <Words text={segment.text} unsure={segment.unsure} label />
+        <Words text={segment.text} unsure={segment.unsure} before={text.before} label />
         {segment.suggestion && <small>Suggestion waiting</small>}
         {segment.corrected && !segment.suggestion && <small>Corrected</small>}
       </span>

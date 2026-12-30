@@ -53,6 +53,14 @@ test("upload a lecture and watch it with synced captions", async ({ page }) => {
   await expect(line).toHaveAttribute("aria-current", "true");
   await page.getByRole("button", { name: "Pause" }).click();
 
+  // Moving along the bar shows what was said there, without moving the video.
+  const bar = page.getByLabel("Position in the lecture");
+  const { width } = (await bar.boundingBox())!;
+  const before = await time(page);
+  await bar.hover({ position: { x: 8 + (width - 16) * (6 / (await page.locator("video").evaluate((v: HTMLVideoElement) => v.duration))), y: 20 } });
+  await expect(page.locator(".peek")).toContainText("First Normal Form");
+  expect(await time(page)).toBe(before);
+
   await page.getByRole("button", { name: LINE_2 }).click();
   expect(await time(page)).toBeCloseTo(4.8, 1);
   await expect(captions).toContainText("First Normal Form");
@@ -86,6 +94,16 @@ test("the landing page works, and the theme is remembered", async ({ page }) => 
     await page.goto(path);
     await accessible(page);
   }
+});
+
+test("the theme changes with motion on, also when pressed quickly", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await page.goto("/library");
+  const theme = page.getByRole("button", { name: "Dark theme" });
+  await theme.evaluate((button: HTMLElement) => [1, 2, 3].forEach(() => button.click()));
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".tips")).toHaveCount(0);
+  await expect(theme).toHaveAttribute("aria-pressed", "true");
 });
 
 test("caption settings change the captions and are remembered", async ({ page }) => {
@@ -213,6 +231,7 @@ test("check unsure words, accept a suggestion, correct a line and undo", async (
   await box.fill("আজ আমরা SQL শিখব।");
   await page.getByRole("button", { name: "Save" }).press("Enter");
   await expect(page.getByRole("button", { name: "আজ আমরা SQL শিখব।" })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "SQL" }).locator(".turned")).toHaveText(["SQL", "শিখব।"]);
   await expect(pencil).toBeFocused();
   await pencil.click();
   await page.getByRole("button", { name: "Show history" }).click();
