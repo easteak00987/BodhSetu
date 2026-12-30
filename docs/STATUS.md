@@ -7,6 +7,9 @@
 ## Front end: done
 - Home page with its own idea, "sound has a readable side": a 3D ribbon (three.js) that turns from sound to words, letters as tall as the voice, a doubtful word that hangs loose, an eye chart that sets the caption size, and a paragraph whose words can be pressed. The first version (a bridge) was replaced on 30 December 2026. Also: privacy and terms pages, light and dark theme, phone layout
 - The library moved from `/` to `/library`
+- Changing the theme opens like a voice: bars of sound rise from the button and become the new theme. With reduced motion it changes at once
+- The seek bar shows what was said at the place under the pointer or finger, and an orange dot over each doubtful line. Not yet read out by a screen reader; the transcript has the same words
+- Corrected words turn over, the transcript highlight glides, dialogs grow from the button that opened them, and the tick is drawn when captions become ready
 
 ## Phase 2: done
 - Doubtful words get a dotted line in captions and transcript, with a label for screen readers. Limit: `UNSURE_BELOW`, starting at 0.6

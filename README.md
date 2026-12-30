@@ -46,7 +46,7 @@ flowchart TB
     class R gold
 ```
 
-<sub>Dark green is built. Pale green is planned.</sub>
+<sub>Blue is built. Pale blue is planned.</sub>
 
 ## The problem
 
@@ -120,6 +120,7 @@ flowchart TB
 - **Below the video, not on it.** Slides often have text at the bottom. Captions get their own band, so they never cover it.
 - **Set to your eyes.** Size, colours and line spacing can be changed and are remembered.
 - **A transcript that follows.** The current line is marked by colour, weight and an arrow, never by colour alone. Click a line to jump there.
+- **A seek bar you can read.** Move along it to see what was said at that moment. Orange dots show the lines that may be wrong.
 - **Doubt you can see.** Doubtful words have a dotted line, in the captions and in the transcript.
 - **Works without a mouse.** Every control can be reached with the keyboard.
 - **Correct Bangla.** `ক্ষ` counts as one character, because that is what the reader sees. Lines never break inside a word.
@@ -145,6 +146,10 @@ The captions in these pictures are **made up for the demo**, and the orange bann
 | How pauses become captions | A doubtful word |
 |:---:|:---:|
 | <img src="assets/screens/landing-pauses.png" alt="Home page section: three Bangla and English lines whose letters are as tall as the voice is loud. The end of the last line is still flat, like a pause." width="100%"> | <img src="assets/screens/landing-loose.png" alt="Home page section: the wrong words “normal station” hang from one nail in a Bangla sentence." width="100%"> |
+
+| Reading along the seek bar | Changing the theme |
+|:---:|:---:|
+| <img src="assets/screens/seek-words.png" alt="The seek bar shows the words said at 0:20 under the pointer, and an orange dot over a line that may be wrong." width="100%"> | <img src="assets/screens/theme-change.png" alt="Halfway through the change to the dark theme: the bars of a sound wave, with orange tips, grow until they fill the page." width="100%"> |
 
 | Home on a phone | Reading | Correcting | What a teacher sees |
 |:---:|:---:|:---:|:---:|
