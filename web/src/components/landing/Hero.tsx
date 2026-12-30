@@ -2,40 +2,50 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
 import Magnet from "@/components/reactbits/Magnet";
 
 export function Hero() {
-  const track = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const hero = useRef<HTMLElement>(null);
+  const behind = useRef<HTMLCanvasElement>(null);
+  const before = useRef<HTMLCanvasElement>(null);
+  const ribbon = useRef<{ pause: (value: boolean) => void; stop: () => void }>(undefined);
   const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     let gone = false;
-    let stop: (() => void) | undefined;
-    import("./scene")
-      .then(({ startBridge }) =>
-        gone ? undefined : startBridge(canvas.current!, track.current!, () => setReady(true)),
+    import("./ribbon")
+      .then(({ startRibbon }) =>
+        gone
+          ? undefined
+          : startRibbon(behind.current!, before.current!, hero.current!, () => setReady(true)),
       )
-      .then((end) => (gone ? end?.() : (stop = end)));
+      .then((made) => {
+        if (gone) made?.stop();
+        else ribbon.current = made;
+      })
+      .catch(() => {}); // without WebGL the title stands alone
     return () => {
       gone = true;
-      stop?.();
+      ribbon.current?.stop();
     };
   }, []);
 
   return (
-    <section ref={track} className="hero" aria-labelledby="hero-title">
+    <section ref={hero} className="hero" aria-labelledby="hero-title" data-ready={ready || undefined}>
       <div className="stage">
         <canvas
-          ref={canvas}
-          data-ready={ready || undefined}
+          ref={behind}
           role="img"
-          aria-label="A bridge over a river. On its left side the cables move like a sound wave. On its right side they are still, and the words of a Bangla and English caption cross the bridge."
+          aria-label="A wide ribbon. One side shows a sound wave. The ribbon turns over, and the other side shows the words of a Bangla and English lecture."
         />
-        <div className="hero-text">
-          <h1 id="hero-title">
-            <span>Lectures</span> <span>you can read.</span>
-          </h1>
+        <h1 id="hero-title">
+          <span>Sound has a</span> <span>readable side.</span>
+        </h1>
+        <canvas ref={before} aria-hidden />
+        <div className="hero-foot">
           <p>
             BodhSetu turns a lecture recording into large, timed captions, for Deaf and
             hard-of-hearing students whose teachers mix Bangla and English.
@@ -46,14 +56,21 @@ export function Hero() {
                 Add a lecture
               </Link>
             </Magnet>
-            <a href="#how" className="button big quiet">
-              How it works
-            </a>
+            {ready && (
+              <button
+                type="button"
+                className="still"
+                aria-label={paused ? "Play the animation" : "Pause the animation"}
+                onClick={() => {
+                  ribbon.current?.pause(!paused);
+                  setPaused(!paused);
+                }}
+              >
+                {paused ? <PlayIcon aria-hidden weight="fill" /> : <PauseIcon aria-hidden weight="fill" />}
+              </button>
+            )}
           </div>
         </div>
-        <p className="hero-after" lang="bn">
-          এক পাশে শব্দ, <span>অন্য পাশে বোঝা।</span>
-        </p>
       </div>
     </section>
   );

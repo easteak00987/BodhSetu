@@ -67,7 +67,7 @@ test("upload a lecture and watch it with synced captions", async ({ page }) => {
 test("the landing page works, and the theme is remembered", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lectures you can read.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sound has a readable side.");
   for (const width of [1440, 360]) {
     await page.setViewportSize({ width, height: 800 });
     await accessible(page);

@@ -1,4 +1,4 @@
-/* Two colours: river (deep petrol) and marigold (caption yellow). Everything else is a tint of river.
+/* Two colours: words (pen-ink blue) and sound (persimmon). Everything else is a tint of ink.
    light-dark() follows `color-scheme`, which the theme button sets on <html>. */
 :root {
   color-scheme: light dark;
@@ -7,35 +7,36 @@
 :root,
 .upload,
 .screen {
-  --river: #0c3b3c;
-  --marigold: #f8b62d;
+  --deep: #131a3d;
+  --words: #1f3fe0;
+  --sound: #ff6a3d;
 
-  --page: light-dark(#f3f7f6, #061a1b);
-  --surface: light-dark(#ffffff, #0b2526);
-  --surface-2: light-dark(#e6eeec, #123132);
-  --line: light-dark(#d3dfdc, #1d3f40);
-  --line-strong: light-dark(#6f8a87, #5b8583);
-  --focus: light-dark(#0c3b3c, #f8b62d);
-  --overlay: light-dark(#061a1b80, #000000a8);
-  --text: light-dark(#0a2526, #ecf4f2);
-  --text-2: light-dark(#3d5856, #a9c2bf);
+  --page: light-dark(#eef1f7, #0b0e18);
+  --surface: light-dark(#ffffff, #141929);
+  --surface-2: light-dark(#dfe5f1, #1d2438);
+  --line: light-dark(#cfd6e6, #2a3350);
+  --line-strong: light-dark(#6b7691, #7a87ab);
+  --focus: light-dark(#1f3fe0, #ff8a63);
+  --overlay: light-dark(#0b0e1880, #000000b0);
+  --text: light-dark(#111524, #eef1fa);
+  --text-2: light-dark(#454e68, #aeb8d4);
 
-  --shadow-2: 0 2px 6px light-dark(#0c3b3c1f, #00000066), 0 18px 48px light-dark(#0c3b3c26, #00000080);
+  --shadow-2: 0 2px 6px light-dark(#1115241a, #00000066), 0 18px 48px light-dark(#11152424, #00000080);
 
-  /* The main button: deep river by day, marigold by night. */
-  --action: light-dark(#0c3b3c, #f8b62d);
-  --action-hover: light-dark(#145253, #ffc654);
-  --action-pressed: light-dark(#072a2b, #e2a01a);
-  --on-action: light-dark(#ffffff, #0a2526);
-  --control: light-dark(#e0eae8, #173a3b);
-  --control-hover: light-dark(#d2e0dd, #1f4849);
-  --control-pressed: light-dark(#c4d5d2, #102e2f);
+  /* The main button is always the colour of words. */
+  --action: light-dark(#1f3fe0, #4461f5);
+  --action-hover: light-dark(#1833bd, #3a55e0);
+  --action-pressed: light-dark(#122894, #2f48c4);
+  --on-action: #ffffff;
+  --control: light-dark(#d9e0ee, #232b44);
+  --control-hover: light-dark(#c9d2e5, #2e3857);
+  --control-pressed: light-dark(#b9c4dc, #1a2136);
 
-  --lead: light-dark(#0c3b3c, #f8b62d);
-  --lead-ink: light-dark(#0c4d4e, #f8c04a);
-  --lead-tint: light-dark(#fdeac2, #3a3216);
-  --mark: #f8b62d;
-  --on-mark: #0a2526;
+  --lead: light-dark(#1f3fe0, #ff7a50);
+  --lead-ink: light-dark(#1c37c4, #9db0ff);
+  --lead-tint: light-dark(#dbe3ff, #28346a);
+  --mark: #ff6a3d;
+  --on-mark: #170a05;
 
   --danger: light-dark(#b3261e, #c8372d);
   --danger-pressed: light-dark(#8c1a14, #9f241c);

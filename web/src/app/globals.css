@@ -43,6 +43,13 @@ main:not(:has(.landing)) {
   gap: 1rem;
   padding-block: 0.625rem;
 }
+.site.over .top {
+  max-width: none;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+.top .button {
+  white-space: nowrap;
+}
 .top nav {
   display: flex;
   align-items: center;
@@ -400,7 +407,7 @@ progress::-moz-progress-bar {
     height 260ms var(--ease);
 }
 .unsure {
-  text-decoration: underline dotted light-dark(#b57500, #f8b62d) 0.12em;
+  text-decoration: underline dotted light-dark(#c93c10, #ff8a63) 0.12em;
   text-underline-offset: 0.28em;
 }
 
@@ -442,7 +449,7 @@ progress::-moz-progress-bar {
   margin: 1.25rem 0 3.5rem;
   padding: clamp(1rem, 2.5vw, 2rem);
   border-radius: 20px;
-  background: var(--river);
+  background: var(--deep);
   color: var(--text);
 }
 .upload > :is([role="alert"], [role="status"]) {
@@ -459,7 +466,7 @@ progress::-moz-progress-bar {
     border-color 160ms;
 }
 .drop[data-over] {
-  border: 1.5px solid var(--marigold);
+  border: 1.5px solid var(--sound);
   background: #ffffff14;
 }
 .wave {
@@ -481,7 +488,7 @@ progress::-moz-progress-bar {
 }
 .wave [data-full],
 .drop[data-over] .wave i {
-  background: var(--marigold);
+  background: var(--sound);
 }
 .drop[data-over] .wave i {
   scale: 1 1.18;
@@ -1084,5 +1091,14 @@ button.link {
   }
   .big {
     padding-inline: 1.25rem;
+  }
+}
+@media (max-width: 22rem) {
+  .top,
+  .top nav {
+    gap: 0.5rem;
+  }
+  .top .button {
+    padding-inline: 0.625rem;
   }
 }

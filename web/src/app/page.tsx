@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { CaptionLab } from "@/components/landing/CaptionLab";
-import { DoubtDemo } from "@/components/landing/DoubtDemo";
+import { Chart } from "@/components/landing/Chart";
 import { Hero } from "@/components/landing/Hero";
-import { PauseStory } from "@/components/landing/PauseStory";
-import { Tools } from "@/components/landing/Tools";
+import { Living } from "@/components/landing/Living";
+import { Loose } from "@/components/landing/Loose";
+import { Pauses } from "@/components/landing/Pauses";
+import { Voice } from "@/components/landing/Voice";
 import "./landing.css";
 
 const QUESTIONS = [
@@ -18,10 +19,10 @@ export default function Page() {
   return (
     <div className="landing">
       <Hero />
-      <PauseStory />
-      <CaptionLab />
-      <DoubtDemo />
-      <Tools />
+      <Pauses />
+      <Loose />
+      <Chart />
+      <Living />
       <section id="questions" className="questions wrap" aria-labelledby="questions-title">
         <h2 id="questions-title">Questions and honest answers</h2>
         <div>
@@ -36,10 +37,10 @@ export default function Page() {
       <section className="close" aria-labelledby="close-title">
         <div className="wrap">
           <h2 id="close-title" lang="bn">
-            পরের ক্লাসটা পড়ে ফেলুন।
+            <Voice line="প|রে|র ক্লা|স|টা প|ড়ে ফে|লু|ন|।" seed={0.7} />
           </h2>
           <p>Bring one recording. Reading starts when the captions are ready.</p>
-          <Link href="/library" className="button big">
+          <Link href="/library" className="button primary big">
             Add a lecture
           </Link>
         </div>
